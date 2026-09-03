@@ -70,8 +70,8 @@ pynenc runner start
 ```
 
 <div class="disclaimer-box">
-<img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""> <strong>Fine print:</strong> this runs in-memory on a single thread. For distributed execution, add a backend:
-<code>pip install pynenc-redis</code> / <code>pynenc-mongodb</code> / <code>pynenc-rabbitmq</code>
+<img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""> <strong>Fine print:</strong> the quick start uses in-memory components and the <code>ThreadRunner</code>, which starts one thread per task in a single process. That's great for local development, but CPU-bound work is still limited by the GIL. For local parallelism, configure SQLite and choose <code>MultiThreadRunner</code>, <code>ProcessRunner</code>, or <code>PersistentProcessRunner</code> with the builder. For distributed execution, add a backend:
+<code>pip install pynenc-redis</code> / <code>pynenc-mongo</code> / <code>pynenc-rabbitmq</code>
 </div>
 
 More in the [Usage Guide](https://docs.pynenc.org/en/latest/usage_guide/index.html) and [samples repo](https://github.com/pynenc/samples)<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt="">
@@ -143,7 +143,7 @@ For the design reasoning behind those states, read [Why pynenc uses an invocatio
 | Plugin | Package | Provides |
 |---|---|---|
 | Redis | `pynenc-redis` | Broker, Orchestrator, State Backend, Trigger |
-| MongoDB | `pynenc-mongodb` | Broker, Orchestrator, State Backend, Trigger |
+| MongoDB | `pynenc-mongo` | Broker, Orchestrator, State Backend, Trigger |
 | RabbitMQ | `pynenc-rabbitmq` | Broker |
 
 ```python
@@ -238,4 +238,4 @@ def alert_editorial(article_id: str, error: str) -> str: ...
 
 **Current stable release**
 <img alt="github release" src="https://img.shields.io/github/v/release/pynenc/pynenc?display_name=tag&sort=semver">
-— Version line is now 0.2.x (currently 0.2.1). Core features are implemented and in active use; reports and contributions are very welcome<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""> MIT License<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt="">
+— Version line is now 0.4.x (currently 0.4.0). Core features are implemented and in active use; reports and contributions are very welcome<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""> MIT License<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt="">

@@ -1,0 +1,27 @@
+[
+ {
+  "name": "Plan",
+  "say": "Piceli reads the live cluster and lists every field that would change. The hash stands for exactly this plan.",
+  "text": "$ piceli apply shop.yaml --plan\nrelease shop-3ce4f770f319 (create, apply): 2 apply\n    apply ConfigMap/settings\n            ~ /data/LOG_LEVEL: \"info\" -> \"debug\"\n    apply Deployment/web\n            ~ /spec/replicas: 2 -> 3\n            ~ /spec/template/spec/containers/0/image: \"nginx:1.27\" -> \"nginx:1.28\"\nplan hash: a48fbef0…"
+ },
+ {
+  "name": "Someone edits the cluster",
+  "say": "Meanwhile, somebody scales the same Deployment by hand. The plan you read is out of date.",
+  "text": "# in another terminal, somebody runs\n# kubectl scale deployment/web --replicas 8"
+ },
+ {
+  "name": "Approve the old plan",
+  "say": "Piceli notices and writes nothing.",
+  "text": "$ piceli apply shop.yaml --approve a48fbef0…\nfailed: Deployment shop/web changed in the cluster after the plan; nothing was written, so plan again\napply shop-3ce4f770f319: failed (uid-version-precondition-failed)"
+ },
+ {
+  "name": "Plan again",
+  "say": "The new plan shows what the first one could not: 8 replicas would go down to 3. Now you can decide.",
+  "text": "$ piceli apply shop.yaml --plan\nrelease shop-3ce4f770f319 (reapply, apply): 2 apply\n    apply ConfigMap/settings\n            ~ /data/LOG_LEVEL: \"info\" -> \"debug\"\n    apply Deployment/web\n            ~ /spec/replicas: 8 -> 3\n            ~ /spec/template/spec/containers/0/image: \"nginx:1.27\" -> \"nginx:1.28\"\n  drift   Deployment/web: desired fields also managed by other\nplan hash: d8a4f27b…"
+ },
+ {
+  "name": "Approve",
+  "say": "This time the cluster is as you saw it, so the plan runs.",
+  "text": "$ piceli apply shop.yaml --approve d8a4f27b…\napply shop-3ce4f770f319: ready"
+ }
+]

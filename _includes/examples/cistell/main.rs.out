@@ -1,0 +1,5 @@
+listening on 127.0.0.1:9000
+key length: 9
+host = <default> [from: default]
+port = 9000 [from: env var 'MYAPP__SERVER__PORT']
+api_key = <secret> [from: env var 'API_KEY']

@@ -25,7 +25,7 @@ Pynenc now models that directly:
 - Pynmon shows queue and invocation state
 
 The complete runnable sample lives in
-[`samples/broker_queue_priority_demo`](https://github.com/pynenc/samples/tree/main/broker_queue_priority_demo).
+[`samples/broker_queue_priority_demo`](https://github.com/pynenc/samples/tree/c5abbef/broker_queue_priority_demo).
 It pins the published `pynenc[monitor]==0.4.0` package from PyPI.
 
 ## The App

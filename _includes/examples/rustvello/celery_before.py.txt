@@ -1,0 +1,17 @@
+app = Celery("shop", broker="amqp://…", backend="redis://…")
+app.conf.update(
+    task_acks_late=True,
+    task_reject_on_worker_lost=True,
+    beat_schedule={
+        "nightly": {
+            "task": "shop.report",
+            "schedule": crontab(minute=0, hour=7),
+        },
+    },
+)
+
+@app.task(bind=True, autoretry_for=(ConnectionError,),
+          max_retries=3, retry_backoff=True)
+def fetch_price(self, sku: str) -> int: ...
+
+fetch_price.delay("kiwi").get(timeout=30)

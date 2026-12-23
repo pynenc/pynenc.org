@@ -1,0 +1,4 @@
+9001
+api_key = <secret> [from: env var 'CONFIG__CONFIGSHOP__API_KEY']
+host = 127.0.0.1 [from: default]
+port = 9000 [from: env var 'CONFIG__PORT']

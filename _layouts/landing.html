@@ -1,0 +1,17 @@
+---
+layout: base
+---
+<main class="lp lp-{{ page.project | default: 'home' }}">
+{% if page.depths %}
+<nav class="rail" aria-label="On this page">
+  <img class="rail-shroom" src="/assets/img/shared/pynenc_logo.png" alt="">
+  <ol>
+    {% for d in page.depths %}<li><a href="#{{ d[0] }}">{{ d[1] }}</a></li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}
+{{ content }}
+</main>
+<link rel="stylesheet" href="{{ '/assets/css/landing.css' | relative_url }}">
+<script src="{{ '/assets/js/landing.js' | relative_url }}" defer></script>

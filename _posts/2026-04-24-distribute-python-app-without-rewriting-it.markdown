@@ -184,6 +184,6 @@ uv run python sample_parallel.py                                      # single-c
 ## Further reading
 
 - [pynenc](https://github.com/pynenc/pynenc) — the framework
-- [direct_task usage guide](https://docs.pynenc.org/usage_guide/use_case_008_direct_task.html) — full documentation
+- [direct_task usage guide](https://docs.pynenc.org/en/latest/usage_guide/use_case_008_direct_task.html) — full documentation
 - [pynenc samples](https://github.com/pynenc/samples) — runnable demos
 - [GitHub Discussions](https://github.com/pynenc/pynenc/discussions) — open questions, feedback

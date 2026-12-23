@@ -22,7 +22,7 @@ author: Jose Diaz
 lang: en
 
 # Site description
-description: "Open-source tools for Python and Rust: Rustvello, background tasks that survive a crash; Pynenc; Piceli; and Cistell."
+description: "Four open-source projects for software that has to keep running: Rustvello, Pynenc, Piceli and Cistell."
 
 # Twitter / X handle — enables twitter:site and twitter:creator meta tags
 # summary_large_image shows the full share-img preview in Twitter/X cards
@@ -48,6 +48,7 @@ navbar-links:
   "Rustvello": "/rustvello/"
   "Pynenc": "/pynenc/"
   "Piceli": "/piceli/"
+  "Cistell": "/cistell/"
   "Blog": "/blog/"
   "<i class='fab fa-github' aria-hidden='true'></i>&nbsp;GitHub": "https://github.com/pynenc"
   # Author's home: "https://deanattali.com"
@@ -153,7 +154,7 @@ edit_page_button: true
 navbar-var-length: false
 
 # The keywords to associate with your website, for SEO purposes
-keywords: "rustvello,background tasks,task queue,python,rust,sqlite,postgresql,pynenc,piceli"
+keywords: "rustvello,pynenc,piceli,cistell,background tasks,task queue,python,rust,sqlite,postgresql,kubernetes,configuration"
 
 
 ######################################
@@ -331,6 +332,7 @@ exclude:
   - LICENSE
   - Makefile
   - README.md
+  - scripts/
   - beautiful-jekyll-theme.gemspec
   - pynenc_logo.png
   - screenshot.png

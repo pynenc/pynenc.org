@@ -1,0 +1,13 @@
+app = App(
+    "shop",
+    backend="postgres",
+    postgres_url="postgresql://…",
+)
+
+app.trigger(report).on_cron("0 0 7 * * *").register()
+
+@app.task(retry_for=(ConnectionError,),
+          max_retries=3, retry_backoff=2.0)
+def fetch_price(sku: str) -> int: ...
+
+fetch_price("kiwi").result(timeout=30)

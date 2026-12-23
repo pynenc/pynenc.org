@@ -1,0 +1,2 @@
+queue_timeout = 24.0 [from: default]
+redis_host = redis-1 [from: env var 'CONFIG__CONFIGREDIS__REDIS_HOST']

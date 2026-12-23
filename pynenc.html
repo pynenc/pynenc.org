@@ -1,0 +1,182 @@
+---
+layout: landing
+project: pynenc
+title: "Pynenc: tasks that wait for each other without blocking"
+description: "Pynenc runs Python functions as distributed tasks. Waiting tasks give their slot back, one account never runs twice at once, and every call has a timeline. With examples you can run, 12 sample projects and screenshots."
+share-description: "Pynenc runs Python functions as distributed tasks. Waiting tasks give their slot back, one account never runs twice at once, and every call has a timeline. With examples you can run, 12 sample projects and screenshots."
+share-img: /assets/img/share/pynenc.jpg
+permalink: /pynenc/
+depths:
+  - [start, Start here]
+  - [waiting, Tasks that wait]
+  - [limits, One at a time]
+  - [react, React to things]
+  - [workflow, Workflows]
+  - [direct, Without a rewrite]
+  - [watch, See every call]
+  - [crash, When a worker dies]
+  - [backends, Where it runs]
+  - [deeper, Go deeper]
+---
+<div class="wrap hero hero-two">
+<div>
+<h1>Tasks that wait for each other without blocking</h1>
+<p class="lead-text">Real work has order: this before that, one per account, never two at once. Pynenc runs Python functions on many machines and takes care of the order, so your code still reads like plain Python<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p class="install"><code>pip install pynenc</code></p>
+<p class="links"><a class="main" href="#start">Start here</a><a href="https://docs.pynenc.org">Documentation</a><a href="https://github.com/pynenc/pynenc">GitHub</a></p>
+</div>
+<div class="logo-tile p-pynenc"><img src="/assets/img/family/pynenc.webp" width="520" height="484" alt="Pynenc logo: an orange mushroom"></div>
+</div>
+
+<section class="band soft" id="start"><div class="wrap two">
+<div class="say">
+<h2>Start with a function</h2>
+<p>Put a decorator on a function and it becomes a task. Calling it does not run it: it asks a runner to run it, and <code>.result</code> waits for the answer.</p>
+<p>Start the runner in one terminal:</p>
+<pre class="term solo" tabindex="0"><span class="ps">$</span> pynenc --app tasks.app runner start</pre>
+<p>Call the task from another. Both find each other through one SQLite file, so there is no server to install yet<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+</div>
+{% include example.html file="pynenc/tasks" call=true cmd="python call.py" %}
+</div></section>
+
+<section class="band" id="waiting"><div class="wrap">
+<h2>Tasks that wait <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>Dish 1 needs dish 2, which needs dish 3. If each of them keeps its worker while it waits, a long enough chain fills every worker and the kitchen stops. Try both ways:</p>
+{% include demos/wait.html %}
+<div class="two" style="margin-top:3rem">
+<div class="say">
+<h3>Now the real one</h3>
+<p>Eight tasks, each waiting for the next, on a runner that may use two threads. The code has no trick in it: it calls a task and asks for the result.</p>
+<p>When there is a choice, Pynenc runs first the task that the most others are waiting for.</p>
+<p class="more"><a href="https://github.com/pynenc/samples/tree/main/auto_orchestration">The same with Fibonacci, as a sample project</a></p>
+</div>
+{% include example.html file="pynenc/waiting" call=true cmd="python call.py" %}
+</div>
+</div></section>
+
+<section class="band soft" id="limits"><div class="wrap">
+<h2>One at a time, where it matters <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<div class="two">
+<div class="say">
+<p>A bank that allows one call per account does not care how many workers you have. Name the argument that must not overlap. Calls for the same account line up, and the other accounts keep running.</p>
+<ul class="facts">
+<li><strong>TASK</strong>: one run of this task at a time</li>
+<li><strong>ARGUMENTS</strong>: one run per set of arguments</li>
+<li><strong>KEYS</strong>: one run per account, customer, file, or anything you name</li>
+<li>The same rules can stop duplicates earlier, when they are submitted</li>
+</ul>
+</div>
+{% include example.html file="pynenc/account" call=true cmd="python call.py" %}
+</div>
+<div class="gallery">
+{% include shot.html src="/assets/img/pynenc/limit-off.webp" w="1365" h="330" alt="Timeline without a limit: eight calls run at the same time, then four more" cap="Without a limit: twelve calls for three accounts, all at once. The API saw nine collisions." %}
+{% include shot.html src="/assets/img/pynenc/limit-on.webp" w="1566" h="262" alt="Timeline with a limit per account: three lanes, one call at a time in each" cap="With a limit per account: three lanes, one call at a time in each, and no collision." %}
+</div>
+<p class="more"><a href="/2026-05-01-per-account-concurrency-without-an-external-rate-limiter/">The whole story, with the test API that counts the collisions</a></p>
+</div></section>
+
+<section class="band" id="react"><div class="wrap two flip">
+{% include example.html file="pynenc/chain" call=true cmd="python call.py" %}
+<div class="say">
+<h2>Tasks that react</h2>
+<p>Some work starts because something else happened: the clock, an event, a task that ended well, a task that failed. With Pynenc the task that reacts says so itself, and nobody has to call it<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>Here only breaking news sends a push message. <code>enrich</code> knows nothing about it.</p>
+<p>Conditions combine with AND and OR. Runners look for them every few minutes unless you set a shorter interval.</p>
+<p class="more"><a href="/2026-06-06-declarative-event-driven-tasks-in-python/">Seven patterns, from cron to repairing a failure</a></p>
+</div>
+</div></section>
+
+<section class="band soft" id="workflow"><div class="wrap">
+<h2>Workflows that do not charge twice <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<div class="two">
+<div class="say">
+<p>An order is paid, then shipped. Shipping fails, so the workflow is tried again. Its body runs from the start, but the payment already happened: Pynenc hands back the stored result and does not run that task again.</p>
+<p>The first three lines are printed by the runner: the workflow started twice, and the card was charged once.</p>
+<p class="more"><a href="https://github.com/pynenc/samples/tree/main/workflow_order_fulfillment">The full order workflow, as a sample project</a></p>
+</div>
+{% include example.html file="pynenc/once" call=true cmd="python call.py" %}
+</div>
+{% include shot.html src="/assets/img/pynenc/workflow.webp" w="1633" h="1114" alt="Pynmon showing an order workflow: a timeline of the steps, a family tree of the tasks it called, and its status history with a retry in the middle" cap="The sample project in the monitor: the steps on a timeline, the tasks they called, and the retry in the middle." %}
+</div></section>
+
+<section class="band" id="direct"><div class="wrap two flip">
+{% include example.html file="pynenc/direct" call=true cmd="python call.py" %}
+<div class="say">
+<h2>Spread a function you already have</h2>
+<p>You have a slow function that takes a list, and forty places that call it. Tell Pynenc how to split the list and how to join the answers. The callers keep passing a list and getting a list<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>In tests, one setting runs everything in the same process, without a runner.</p>
+<p class="more"><a href="/2026-04-24-distribute-python-app-without-rewriting-it/">How to do it one function at a time</a></p>
+</div>
+</div></section>
+
+<section class="band soil" id="watch"><div class="wrap">
+<h2>See every call <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>Pynmon, the monitor, comes with Pynenc. Start it with <code>pynenc monitor</code> and ask it the questions you would ask at three in the morning.</p>
+<div class="gallery">
+{% include shot.html tall=true src="/assets/img/pynenc/timeline.webp" w="1700" h="1556" alt="Pynmon timeline: every runner with its workers, and a bar for each call that shows when it waited, ran and finished" cap="Who ran what, and when? One lane per worker, one bar per call." %}
+{% include shot.html tall=true src="/assets/img/pynenc/family-tree.webp" w="1700" h="1047" alt="Pynmon family tree over the timeline: a grandparent task, its children and their children" cap="Who called whom? Pick a call and its whole family lights up." %}
+{% include shot.html tall=true src="/assets/img/pynenc/log-explorer.webp" w="1700" h="1687" alt="Pynmon log explorer: pasted log lines on top, and below them the calls, runners and a small timeline they refer to" cap="What does this log mean? Paste it, and every id becomes a link with its own small timeline." %}
+{% include shot.html tall=true src="/assets/img/pynenc/events.webp" w="1700" h="1302" alt="Pynmon event view: an event on the timeline, the condition it met and the tasks it started" cap="Why did this task start? From the event to the condition to the task." %}
+<div class="wide">{% include shot.html src="/assets/img/pynenc/search.webp" w="1700" h="398" alt="Timeline of a breadth-first search where every step is a task, spread over eight workers" cap="For fun: a breadth-first search where every step is a task, spread over eight workers." %}</div>
+</div>
+<p class="more"><a href="/2026-06-14-search-algorithms-as-distributed-tasks/">What search algorithms look like when every step is a task</a></p>
+</div></section>
+
+<section class="band" id="crash"><div class="wrap">
+<h2>When a worker dies <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>Every call moves through a fixed set of states, and each move is written down with its time and its owner. Runners send a heartbeat. When one goes silent, the others take its calls and queue them again. By default that takes ten minutes, and you can set it to seconds.</p>
+{% include shot.html src="/assets/img/shared/invocation-state-machine-2026-05-09.svg" w="1180" h="620" alt="All the states of a call and the moves between them: orange states belong to a runner, blue ones recover the calls of a dead runner, green ones are free to take, grey ones are final" cap="Every state a call can be in. Orange belongs to a runner, blue recovers what a dead runner held, green is free to take, grey is final. The drawing is generated from the code." %}
+<p class="more"><a href="/2026-05-09-why-pynenc-uses-an-invocation-state-machine/">Why it is built like this</a> &nbsp; <a href="/2026-04-19-worker-crash-recovery-with-pynenc/">Kill a worker and watch the recovery</a></p>
+</div></section>
+
+<section class="band soft" id="backends"><div class="wrap">
+<h2>Where it runs <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>Memory and SQLite are built in. For several machines, install a plugin and change the line that builds the app. The tasks do not change.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Install</th><th>Build the app with</th><th>What it takes over</th></tr></thead>
+<tbody>
+<tr><td><code>pynenc-redis</code></td><td><code>.redis(url="redis://…")</code></td><td>Everything: queue, state, results and triggers</td></tr>
+<tr><td><code>pynenc-mongo</code></td><td><code>.mongo(url="mongodb://…")</code></td><td>Everything: queue, state, results and triggers</td></tr>
+<tr><td><code>pynenc-rabbitmq</code></td><td><code>.rabbitmq_broker(…)</code></td><td>The queue, next to one of the others</td></tr>
+<tr><td><code>pynenc-rustvello</code></td><td><code>.rustvello_sqlite()</code>, <code>.rustvello_redis(…)</code> and more</td><td>Everything, stored by Rustvello</td></tr>
+</tbody></table></div>
+<h3>Pynenc or Rustvello?</h3>
+<p>They solve neighbouring problems. Take <a href="/rustvello/">Rustvello</a> if a lost task is your worst case: on SQLite and PostgreSQL its tests kill the process at every step. Take it too if part of your code is Rust. Take Pynenc if you already run Redis or MongoDB, if you want everything in Python, or if your tasks call each other a lot.</p>
+</div></section>
+
+<section class="band soil" id="deeper"><div class="wrap">
+<h2>Go deeper <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<div class="deeper">
+<div><h3>Projects to run</h3><ul>
+<li><a href="https://github.com/pynenc/samples/tree/main/basic_local_threaded_example">The smallest one</a></li>
+<li><a href="https://github.com/pynenc/samples/tree/main/basic_redis_example">Three workers and Redis, with Docker</a></li>
+<li><a href="https://github.com/pynenc/samples/tree/main/recovery_demo">Kill a runner and watch</a></li>
+<li><a href="https://github.com/pynenc/samples/tree/main/concurrency_demo">One call per account</a></li>
+<li><a href="https://github.com/pynenc/samples/tree/main/trigger_demo">Cron, events and chains</a></li>
+<li><a href="https://github.com/pynenc/samples/tree/main/workflow_order_fulfillment">An order, from payment to parcel</a></li>
+<li><a href="https://github.com/pynenc/samples/tree/main/search_algorithms_demo">Search algorithms as tasks</a></li>
+<li><a href="https://github.com/pynenc/samples/tree/main/direct_task_demo">A function, before and after</a></li>
+<li><a href="https://github.com/pynenc/samples/tree/main/sync_unit_testing">Unit tests without a runner</a></li>
+</ul></div>
+<div><h3>Stories</h3><ul>
+<li><a href="/2026-04-19-worker-crash-recovery-with-pynenc/">Recover tasks after a crash</a></li>
+<li><a href="/2026-05-01-per-account-concurrency-without-an-external-rate-limiter/">Limits without a lock service</a></li>
+<li><a href="/2026-06-06-declarative-event-driven-tasks-in-python/">Event-driven tasks</a></li>
+<li><a href="/2026-07-04-durable-python-workflows-with-pynenc-and-pynmon/">Workflows and the monitor</a></li>
+<li><a href="/2026-07-04-named-queues-and-priority-for-python-tasks-with-pynenc/">Queues and priorities</a></li>
+</ul></div>
+<div><h3>Manual</h3><ul>
+<li><a href="https://docs.pynenc.org/en/latest/usage_guide/index.html">Usage guide, case by case</a></li>
+<li><a href="https://docs.pynenc.org/en/latest/overview.html">Architecture</a></li>
+<li><a href="https://docs.pynenc.org/en/latest/reference/runners.html">Threads, processes, or both</a></li>
+<li><a href="https://docs.pynenc.org/en/latest/usage_guide/invocation_status.html">Every state explained</a></li>
+<li><a href="https://docs.pynenc.org/en/latest/monitoring/index.html">Pynmon</a></li>
+</ul></div>
+<div><h3>Tests and help</h3><ul>
+<li><a href="https://github.com/pynenc/pynenc/tree/main/pynenc_tests/integration/combinations">The suite that every plugin runs</a></li>
+<li><a href="https://github.com/pynenc/pynenc/discussions">Discussions</a></li>
+<li><a href="https://github.com/pynenc/pynenc/issues">Issues</a></li>
+<li><a href="/cistell/">Cistell</a>, which reads Pynenc's settings</li>
+</ul></div>
+</div>
+</div></section>

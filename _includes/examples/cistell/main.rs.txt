@@ -1,0 +1,26 @@
+use cistell_core::{Config, Resolver, Secret};
+
+#[derive(Config)]
+#[config(prefix = "MYAPP", group = "server")]
+struct Server {
+    #[config(default = "127.0.0.1")]
+    host: String,
+
+    #[config(default = 8080u16)]
+    port: u16,
+
+    #[config(secret, env_key = "API_KEY", default = "")]
+    api_key: Secret<String>,
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let resolver = Resolver::from_env_and_defaults::<Server>(
+        "MYAPP", "__", "server",
+    )?;
+    let config = resolver.resolve::<Server>()?;
+
+    println!("listening on {}:{}", config.host, config.port);
+    println!("key length: {}", config.api_key.expose().len());
+    println!("{}", config.explain());
+    Ok(())
+}

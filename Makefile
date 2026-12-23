@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help install serve serve-drafts build clean update check open
+.PHONY: help install serve serve-drafts build clean update check examples open
 
 # ── Colours ───────────────────────────────────────────────────────────────────
 BOLD   := \033[1m
@@ -38,6 +38,9 @@ update: ## Update all gems to latest compatible versions
 
 check: ## Run Jekyll doctor to diagnose configuration issues
 	bundle exec jekyll doctor
+
+examples: ## Run every example the site shows, on the published packages (needs uv)
+	uv run --quiet --script scripts/check_examples.py
 
 open: ## Open the local development server URL in your browser
 	@echo "$(YELLOW)Opening http://localhost:4000 …$(RESET)"

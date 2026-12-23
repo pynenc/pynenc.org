@@ -1,0 +1,3 @@
+Task failed: PermissionError: card declined for order-7
+['Registered', 'Pending', 'Running', 'Retry', 'Pending', 'Running', 'Failed']
+PermissionError - card declined for order-7

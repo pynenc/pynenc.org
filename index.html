@@ -1,0 +1,149 @@
+---
+layout: landing
+title: "pynenc.org: open-source tools for software that has to keep running"
+description: "Four open-source projects for Python and Rust: background tasks that survive a crash, distributed tasks, deploys you approve change by change, and settings that say where they came from."
+share-description: "Four open-source projects for Python and Rust: background tasks that survive a crash, distributed tasks, deploys you approve change by change, and settings that say where they came from."
+share-img: /assets/img/share/home.jpg
+permalink: /
+---
+<div class="wrap hero">
+<h1>Tools for software that has to keep running</h1>
+<p class="lead-text">Workers die halfway through a job. Deploys change more than you meant to. Nobody remembers where a setting came from. These four open-source projects, for Python and Rust, take on exactly those problems<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+
+<div class="family">
+<a class="p-rustvello" href="#rustvello"><div class="pic"><img src="/assets/img/family/rustvello.webp" width="520" height="520" alt=""></div><div class="txt"><h2>Rustvello</h2><p>Background tasks that survive a crash</p><span>Python and Rust</span></div></a>
+<a class="p-pynenc" href="#pynenc"><div class="pic"><img src="/assets/img/family/pynenc.webp" width="520" height="484" alt=""></div><div class="txt"><h2>Pynenc</h2><p>Tasks that wait for each other without blocking</p><span>Python</span></div></a>
+<a class="p-piceli" href="#piceli"><div class="pic"><img src="/assets/img/family/piceli.webp" width="512" height="512" alt=""></div><div class="txt"><h2>Piceli</h2><p>Deploys that change only what you approved</p><span>For Kubernetes</span></div></a>
+<a class="p-cistell" href="#cistell"><div class="pic"><img src="/assets/img/family/cistell.webp" width="520" height="520" alt=""></div><div class="txt"><h2>Cistell</h2><p>Settings that say where they came from</p><span>Python and Rust</span></div></a>
+</div>
+<svg class="roots" viewBox="0 0 1080 110" preserveAspectRatio="none" aria-hidden="true"><path d="M130 0C130 60 118 70 122 110"/><path d="M405 0C405 70 190 40 150 110"/><path d="M675 0C675 85 270 50 175 110"/><path d="M950 0C950 100 360 60 200 110"/></svg>
+</div>
+
+<section class="band soft" id="rustvello"><div class="wrap two">
+<div class="say">
+<h2>Kill a worker, keep the job</h2>
+<p>You call a function and a worker runs it, maybe on another machine. When that worker dies, another one notices and runs the job again<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>On SQLite and PostgreSQL an accepted task is not lost. The tests check that the hard way: they kill the process at every step of submitting, retrying and finishing a task.</p>
+<ul class="facts">
+<li>Starts with one file: no broker, no server to install</li>
+<li>Retries, schedules, limits per customer, groups and chains</li>
+<li>Python and Rust workers on the same queue</li>
+<li>A dashboard that shows what every worker did</li>
+</ul>
+<p class="more"><a href="/rustvello/">Look inside Rustvello</a></p>
+</div>
+{% include demos/kill.html %}
+</div></section>
+
+<section class="band" id="pynenc"><div class="wrap two flip">
+{% include demos/wait.html %}
+<div class="say">
+<h2>Let tasks wait without blocking the rest</h2>
+<p>A task asks another task for a result, and that one asks a third. In many systems each of them sits on a worker while it waits, until every worker is waiting and nothing moves<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>Pynenc pauses a task that waits, gives its slot to the next one, and runs first what the most others are waiting for.</p>
+<ul class="facts">
+<li>Plugins for Redis, MongoDB, RabbitMQ and Rustvello</li>
+<li>One run at a time per task, per arguments or per key</li>
+<li>Triggers: cron, events, or how another task ended</li>
+<li>Timelines and family trees of every call</li>
+</ul>
+<p class="more"><a href="/pynenc/">Look inside Pynenc</a></p>
+</div>
+</div></section>
+
+<section class="band soft" id="piceli"><div class="wrap two">
+<div class="say">
+<h2>Approve the change, then let it run</h2>
+<p>Piceli compares your files with the live cluster and lists every field that would change. You approve that list by its hash. If somebody touched those objects in the meantime, <code>piceli apply</code> writes nothing<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>It takes the YAML you already have, from Helm or by hand. Or describe the whole app in typed Python, with one file for every environment.</p>
+<ul class="facts">
+<li>The same app: 66 lines, against 214 to 295 in four other tools</li>
+<li>A deploy killed at any write continues where it stopped</li>
+<li>One environment per Git branch, if you want it</li>
+<li>A web interface for plans, history, logs and builds</li>
+</ul>
+<p class="more"><a href="/piceli/">Look inside Piceli</a></p>
+</div>
+{% include demos/approve.html %}
+</div></section>
+
+<section class="band lp-cistell" id="cistell"><div class="wrap two flip">
+{% include demos/sources.html %}
+<div class="say">
+<h2>Ask a setting where it came from</h2>
+<p>The port is wrong in production. Is it the default, the file, or a variable somebody exported last spring? Cistell answers with one call<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<ul class="facts">
+<li>Defaults, TOML, YAML and JSON files, environment variables, in one fixed order</li>
+<li>Values arrive as the type you declared</li>
+<li>Secrets stay hidden in logs and printouts</li>
+<li>The same idea in Rust, as a derive macro</li>
+</ul>
+<p class="more"><a href="/cistell/">Look inside Cistell</a></p>
+</div>
+</div></section>
+
+<section class="band soil" id="together"><div class="wrap">
+<h2>One root under all of them <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>Use one, or all four. They also use each other.</p>
+<svg class="fit" viewBox="0 0 1080 400" role="img" aria-label="Cistell reads the settings of Rustvello and of Pynenc. Pynenc can keep its data in Rustvello through a plugin. Piceli deploys anything that runs on Kubernetes.">
+<path d="M330 100H470"/><path d="M400 300C300 300 210 250 200 160"/><path d="M400 300C500 300 590 250 600 160"/><path d="M730 100C780 100 790 175 840 190" stroke-dasharray="6 6"/><path d="M200 40C260 5 800 -10 930 140" stroke-dasharray="6 6"/>
+<rect x="70" y="50" width="260" height="110" rx="12"/><text class="nm" x="95" y="92">Rustvello</text><text x="95" y="118">runs tasks, remembers</text><text x="95" y="138">every step</text>
+<rect x="470" y="50" width="260" height="110" rx="12"/><text class="nm" x="495" y="92">Pynenc</text><text x="495" y="118">orchestrates Python tasks</text>
+<rect x="270" y="280" width="260" height="96" rx="12"/><text class="nm" x="295" y="322">Cistell</text><text x="295" y="348">reads the settings of both</text>
+<rect x="800" y="140" width="250" height="130" rx="12"/><text class="nm" x="825" y="182">Piceli</text><text x="825" y="208">deploys them, or anything</text><text x="825" y="228">else on Kubernetes</text>
+<text class="sm" x="348" y="84">plugin</text><text class="sm" x="345" y="128">pynenc-rustvello</text>
+</svg>
+<ul class="facts fit-words">
+<li>Cistell reads the settings of Rustvello and of Pynenc</li>
+<li>Pynenc can keep its data in Rustvello, through the plugin pynenc-rustvello</li>
+<li>Piceli deploys them, or anything else that runs on Kubernetes</li>
+</ul>
+<div class="two even">
+<div><h3>You can see it from inside</h3><p>Pynenc has about 80 settings, and Cistell knows the origin of each. This is part of its answer while one variable was set:</p></div>
+<pre class="term wrap-lines" tabindex="0"><span class="ps">&gt;&gt;&gt;</span> print(ConfigPynenc().explain())
+…
+atomic_service_interval_minutes = 0.01 <span class="hot">[from: env var 'PYNENC__ATOMIC_SERVICE_INTERVAL_MINUTES']</span>
+runner_considered_dead_after_minutes = 10.0 [from: default]
+…</pre>
+</div>
+</div></section>
+
+<section class="band" id="proof"><div class="wrap">
+<h2>Do not take our word for it <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>About 8,000 automated tests guard the four projects. These are the ones to read first, because they try to break the promise on the box.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Project</th><th>What the test does</th><th>Read it</th></tr></thead>
+<tbody>
+<tr><td>Rustvello</td><td>Kills the process at 32 named points, starts a new one, and checks that the task is there and ends once</td><td><a href="https://github.com/pynenc/rustvello/blob/main/crates/rustvello/tests/publication_crash_acceptance.rs">publication_crash_acceptance.rs</a></td></tr>
+<tr><td>Pynenc</td><td>Runs the same tests on every plugin, with several runners at once</td><td><a href="https://github.com/pynenc/pynenc/tree/main/pynenc_tests">pynenc_tests</a></td></tr>
+<tr><td>Piceli</td><td>Kills a deploy at every write and resumes it to the same release</td><td><a href="https://github.com/pynenc/piceli/blob/main/tests/acceptance/test_kill_resume.py">test_kill_resume.py</a></td></tr>
+<tr><td>Piceli</td><td>Writes one app in five tools and checks that all five produce the same objects</td><td><a href="https://github.com/pynenc/piceli/tree/main/tests/unit/comparisons">tests/unit/comparisons</a></td></tr>
+<tr><td>Cistell</td><td>Sets a value in every source and checks which one wins</td><td><a href="https://github.com/pynenc/cistell/blob/main/crates/cistell-core/tests/full_priority.rs">full_priority.rs</a></td></tr>
+</tbody></table></div>
+<p>The examples on this site are files too. A <a href="https://github.com/pynenc/pynenc.org/blob/main/scripts/check_examples.py">script</a> runs them with the packages from PyPI, and the output you see is what it printed.</p>
+</div></section>
+
+<section class="band soft" id="read"><div class="wrap">
+<h2>Read on <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<div class="deeper">
+<div><h3>When something breaks</h3><ul>
+<li><a href="/2026-04-19-worker-crash-recovery-with-pynenc/">Recover Python tasks after a worker crash</a></li>
+<li><a href="/2026-05-09-why-pynenc-uses-an-invocation-state-machine/">Why Pynenc uses an invocation state machine</a></li>
+</ul></div>
+<div><h3>Order, limits and priorities</h3><ul>
+<li><a href="/2026-05-01-per-account-concurrency-without-an-external-rate-limiter/">Per-account concurrency without a lock service</a></li>
+<li><a href="/2026-07-04-named-queues-and-priority-for-python-tasks-with-pynenc/">Named queues and priority</a></li>
+</ul></div>
+<div><h3>Bigger pieces</h3><ul>
+<li><a href="/2026-06-06-declarative-event-driven-tasks-in-python/">Event-driven tasks, declared on the task that reacts</a></li>
+<li><a href="/2026-06-14-search-algorithms-as-distributed-tasks/">Search algorithms where every step is a task</a></li>
+<li><a href="/2026-04-24-distribute-python-app-without-rewriting-it/">Distribute a function without changing its callers</a></li>
+</ul></div>
+</div>
+<p class="more" style="margin-top:1.6rem"><a href="/blog/">All posts</a></p>
+<div class="oss-callout">
+<img class="shroom-float-right" src="/assets/img/shared/pynenc_logo.png" alt="">
+<strong>100% open source. No strings attached.</strong><br>
+No paid cloud edition, no premium tier, no enterprise upsell. All four projects are MIT-licensed.
+</div>
+</div></section>

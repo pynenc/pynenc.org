@@ -1,0 +1,82 @@
+{
+ "0000": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8080 [from: default]"
+ ],
+ "0001": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8200 [from: pyproject.toml]"
+ ],
+ "0010": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8300 [from: config_filepath]"
+ ],
+ "0011": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8300 [from: config_filepath]"
+ ],
+ "0100": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8400 [from: ENV_FILEPATH]"
+ ],
+ "0101": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8400 [from: ENV_FILEPATH]"
+ ],
+ "0110": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8400 [from: ENV_FILEPATH]"
+ ],
+ "0111": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8400 [from: ENV_FILEPATH]"
+ ],
+ "1000": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8500 [from: env var 'CONFIG__CONFIGSHOP__PORT']"
+ ],
+ "1001": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8500 [from: env var 'CONFIG__CONFIGSHOP__PORT']"
+ ],
+ "1010": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8500 [from: env var 'CONFIG__CONFIGSHOP__PORT']"
+ ],
+ "1011": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8500 [from: env var 'CONFIG__CONFIGSHOP__PORT']"
+ ],
+ "1100": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8500 [from: env var 'CONFIG__CONFIGSHOP__PORT']"
+ ],
+ "1101": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8500 [from: env var 'CONFIG__CONFIGSHOP__PORT']"
+ ],
+ "1110": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8500 [from: env var 'CONFIG__CONFIGSHOP__PORT']"
+ ],
+ "1111": [
+  "api_key = <secret> [from: default]",
+  "host = 127.0.0.1 [from: default]",
+  "port = 8500 [from: env var 'CONFIG__CONFIGSHOP__PORT']"
+ ]
+}

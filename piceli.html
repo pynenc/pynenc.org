@@ -1,0 +1,221 @@
+---
+layout: landing
+project: piceli
+title: "Piceli: deploys that change only what you approved"
+description: "Piceli compares your files with the live Kubernetes cluster, lists every field that would change, and runs only the plan you approved. Takes any YAML, or a typed app in Python."
+share-description: "Piceli compares your files with the live Kubernetes cluster, lists every field that would change, and runs only the plan you approved. Takes any YAML, or a typed app in Python."
+share-img: /assets/img/share/piceli.jpg
+permalink: /piceli/
+depths:
+  - [start, Start without a cluster]
+  - [approve, Approve a change]
+  - [yaml, Bring your YAML]
+  - [environments, One app, three places]
+  - [compare, Against four other tools]
+  - [refuse, What it refuses]
+  - [screen, The web interface]
+  - [more, From Git to machines]
+  - [agents, When an agent deploys]
+  - [fit, Is it for you?]
+  - [deeper, Go deeper]
+---
+<div class="wrap hero hero-two">
+<div>
+<h1>Deploys that change only what you approved</h1>
+<p class="lead-text">You press the button, and more happens than you meant. Piceli compares your files with the live Kubernetes cluster, lists every field that would change, and runs that list and nothing else<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p class="install"><code>pip install piceli</code></p>
+<p class="links"><a class="main" href="#start">Start here</a><a href="https://docs.pynenc.org/projects/piceli/en/latest/">Documentation</a><a href="https://github.com/pynenc/piceli">GitHub</a></p>
+</div>
+<div class="logo-tile p-piceli"><img src="/assets/img/family/piceli.webp" width="512" height="512" alt="Piceli logo: orange mushrooms growing out of a circuit board"></div>
+</div>
+
+<section class="band soft" id="start"><div class="wrap two">
+<div class="say">
+<h2>Start without a cluster</h2>
+<p>Describe an app in a few lines of Python and look at what Kubernetes would get. <code>render</code> prints plain YAML and contacts nothing.</p>
+<p>You wrote what is yours to decide: an image, a port, a health check. Labels, selectors and the rest are filled in, and a wrong value is an error on your screen instead of in the cluster<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p class="more"><a href="https://docs.pynenc.org/projects/piceli/en/latest/getting_started/index.html">Go on with a throwaway cluster on your laptop</a></p>
+</div>
+{% include example.html file="piceli/hello" cmd="piceli render hello.py:app --namespace hello" long=true %}
+</div></section>
+
+<section class="band" id="approve"><div class="wrap">
+<h2>Approve a change <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>A review is worth little if something else runs afterwards. In Piceli the plan has a hash, and you approve the hash. Walk through the five steps, and watch what happens when a colleague is faster than you:</p>
+{% include demos/approve.html %}
+<div class="two" style="margin-top:3rem">
+<div class="say"><h3>And if the deploy itself is killed?</h3>
+<p>Every write goes into a journal first. A deploy that stops halfway continues with <code>--resume</code>, and one whose checks fail can bring the previous release back. The tests kill it at every single write to make sure.</p>
+<p class="more"><a href="https://github.com/pynenc/piceli/blob/main/tests/acceptance/test_kill_resume.py">Read the test</a></p></div>
+{% include shot.html src="/assets/img/piceli/deploy-flow.gif" w="840" h="694" alt="Terminal: piceli deploy shows a plan, the plan hash is approved, and each stage runs until the app is ready" cap="A whole deploy: plan, approve, build, deliver, apply, check." %}
+</div>
+</div></section>
+
+<section class="band soft" id="yaml"><div class="wrap two">
+<div class="say">
+<h2>Bring the YAML you have</h2>
+<p>Nobody rewrites a working deployment to try a tool. <code>piceli apply</code> takes what Helm or Kustomize prints, or a folder of files, and gives it the same plan, approval, history and rollback. No Python needed<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>Passwords that charts print in plain text are taken out as soon as they are read. Plans and logs show their names only.</p>
+<p class="more"><a href="https://docs.pynenc.org/projects/piceli/en/latest/apply.html">How it works and what it refuses</a></p>
+</div>
+<pre class="term solo" tabindex="0"><span class="hot"># any manifests</span>
+<span class="ps">$</span> helm template shop ./chart &gt; shop.yaml
+
+<span class="hot"># look</span>
+<span class="ps">$</span> piceli apply shop.yaml --name shop --namespace shop \
+    --kubeconfig cluster.kubeconfig --context kind-shop --plan
+
+<span class="hot"># run exactly that</span>
+<span class="ps">$</span> piceli apply shop.yaml --name shop --namespace shop \
+    --kubeconfig cluster.kubeconfig --context kind-shop --approve &lt;hash&gt;
+
+<span class="hot"># changed your mind</span>
+<span class="ps">$</span> piceli release rollback previous --spec .piceli/shop/apply.json</pre>
+</div></section>
+
+<section class="band" id="environments"><div class="wrap">
+<h2>One app, three places <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>Two services, their settings, scaling, a network rule and locked-down pods, for development, staging and production. This is the complete file. Below it is Piceli's own answer to the question every team asks before a release: what is different in production?</p>
+{% include example.html file="piceli/webapp" tall=true long=true cmd="piceli render webapp.py:app --env staging --diff-env prod" %}
+<p class="more"><a href="https://docs.pynenc.org/projects/piceli/en/latest/environments.html">How environments work</a></p>
+</div></section>
+
+<section class="band soft" id="compare"><div class="wrap">
+<h2>The same app in five tools <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<div class="two">
+<div class="say">
+<p>We wrote that app five times, each time the way the tool's own documentation suggests. A test renders all five for the three environments and checks that they produce the same objects, field by field.</p>
+<p>Fewer lines are not better by themselves. They are fewer places where production can differ from staging without anybody noticing.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Lines to write and review</h3>
+<div class="bars">
+<div class="us"><span>Piceli</span><i style="--n:66" data-n="66"></i></div>
+<div><span>cdk8s</span><i style="--n:214" data-n="214"></i></div>
+<div><span>Pulumi</span><i style="--n:238" data-n="238"></i></div>
+<div><span>Helm</span><i style="--n:246" data-n="246"></i></div>
+<div><span>Kustomize</span><i style="--n:295" data-n="295"></i></div>
+</div>
+</div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Question</th><th>Piceli</th><th>Helm</th><th>Kustomize and kubectl</th><th>Pulumi</th></tr></thead>
+<tbody>
+<tr><td>Does it run exactly what I reviewed?</td><td>Yes, the approval is the hash of the plan</td><td>The preview and the upgrade are separate</td><td>The diff and the apply are separate</td><td>It asks after its preview; saved plans are experimental</td></tr>
+<tr><td>What if a deploy is interrupted?</td><td>Resume from the journal</td><td>Upgrade again, sometimes after a rollback</td><td>Apply again</td><td>Pending operations are kept in its state</td></tr>
+<tr><td>Which cluster does it use?</td><td>Only the one you name</td><td>The current one, unless you say</td><td>The current one, unless you say</td><td>The one in your kubeconfig, unless you say</td></tr>
+<tr><td>Who else uses it?</td><td>Few, it is new</td><td>Almost everybody</td><td>It is part of kubectl</td><td>A large community</td></tr>
+</tbody></table></div>
+<p class="more"><a href="https://docs.pynenc.org/projects/piceli/en/latest/comparisons.html">The full comparison, with sources for every cell</a> &nbsp; <a href="https://github.com/pynenc/piceli/tree/main/examples/comparisons">The five versions</a></p>
+</div></section>
+
+<section class="band" id="refuse"><div class="wrap">
+<h2>What it refuses <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>Most of the work in Piceli went into saying no before anything is touched, and into saying what to do next.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>It finds</th><th>It does</th><th>You can</th></tr></thead>
+<tbody>
+<tr><td>An object that changed after the plan of <code>piceli apply</code></td><td>Writes nothing and names the object</td><td>Plan again and look</td></tr>
+<tr><td>An object that Argo CD or Flux manages</td><td>Refuses, always: they would undo it</td><td>Change it where they read it</td></tr>
+<tr><td>An object that belongs to Helm or to nobody</td><td>Refuses</td><td>Adopt it by name, without recreating it</td></tr>
+<tr><td>A secret whose value changed</td><td>Refuses, and never shows the value</td><td>Allow that secret by name</td></tr>
+<tr><td>Helm hooks that run at install</td><td>Refuses, because your app may need them</td><td>Leave them out, and the plan lists them</td></tr>
+<tr><td>No cluster named</td><td>Refuses: it never uses "the current one"</td><td>Name a file and a context</td></tr>
+</tbody></table></div>
+<p>Every refusal has a code, about 900 of them so far, and <code>piceli explain &lt;code&gt;</code> tells you what happened and what to do. <a href="https://docs.pynenc.org/projects/piceli/en/latest/reference/errors.html">The whole list</a> is a good read on a rainy day.</p>
+</div></section>
+
+<section class="band soil" id="screen"><div class="wrap">
+<h2>The web interface <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>Run it on your machine with <code>piceli ui serve</code>, or install it in the cluster with a login. It shows the same plans, and approves by the same hash. The pictures use demo data.</p>
+<div class="gallery">
+{% include shot.html tall=true src="/assets/img/piceli/composition-environments.webp" w="1100" h="1098" alt="Environments page: four environments with their health, their revision and, for one of them, a plan that waits for approval" cap="Every environment, what runs in it, and what waits for a yes." %}
+{% include shot.html tall=true src="/assets/img/piceli/release-plan-diff.webp" w="1400" h="1330" alt="Terminal with a release plan and a coloured diff between the live objects and the new release" cap="For the terminal people: the same plan, and the full diff." %}
+{% include shot.html tall=true src="/assets/img/piceli/deployment-history.webp" w="640" h="396" alt="Clip of the deployment history: plans, runs and a comparison of two revisions" cap="Who deployed what, and how two releases differ. A short clip." %}
+{% include shot.html tall=true src="/assets/img/piceli/logs-workspace.webp" w="800" h="495" alt="Clip of the logs page: live log lines of several containers with a search field" cap="Logs of all containers in one place, live. A short clip." %}
+{% include shot.html tall=true src="/assets/img/piceli/gitops.webp" w="1100" h="1133" alt="GitOps page: three branches, each with its environment, its commit and an approve button where a plan waits" cap="One environment per Git branch, each with its own plan to approve." %}
+{% include shot.html tall=true src="/assets/img/piceli/cluster.webp" w="1100" h="971" alt="Cluster page: nodes with their state, the registry in the cluster and the controller" cap="Nodes, the registry and the controller. One of them needs attention." %}
+</div>
+</div></section>
+
+<section class="band" id="more"><div class="wrap">
+<h2>From a commit to a machine <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>You can stop at <code>plan</code> and <code>approve</code>. When you want more, the same approval covers more of the road:</p>
+<div class="ideas">
+<div><h3><a href="https://docs.pynenc.org/projects/piceli/en/latest/deploy.html">From source</a></h3><p>Build the images, deliver them, plan, apply and check, in one command. Stages that did not change are skipped.</p></div>
+<div><h3><a href="https://docs.pynenc.org/projects/piceli/en/latest/gitops.html">From Git</a></h3><p>A controller follows a repository and keeps one environment per branch at its latest commit.</p></div>
+<div><h3><a href="https://docs.pynenc.org/projects/piceli/en/latest/train.html">In order</a></h3><p>Finished branches join the main one by one, each only after the merged result has passed your checks.</p></div>
+<div><h3><a href="https://docs.pynenc.org/projects/piceli/en/latest/secrets.html">With secrets</a></h3><p>Read them from SOPS, Vault or AWS when the plan is made. Plans and logs only carry a fingerprint.</p></div>
+<div><h3><a href="https://docs.pynenc.org/projects/piceli/en/latest/multicluster.html">To more than one cluster</a></h3><p>One controller deploys to several clusters, in the order you set.</p></div>
+<div><h3><a href="https://docs.pynenc.org/projects/piceli/en/latest/infrastructure.html">Down to the machines</a></h3><p>Servers, addresses, buckets and DNS records, for a few providers, through OpenTofu.</p></div>
+</div>
+<div class="gallery">
+{% include shot.html src="/assets/img/piceli/builds.webp" w="800" h="495" alt="Builds page: every build with its target, its state and one that waits for approval" cap="Builds: what started each one, and which one waits for a yes. A short clip." %}
+{% include shot.html src="/assets/img/piceli/trains.webp" w="640" h="396" alt="Trains page: finished branches in line, with the checks that run on the merged result" cap="Trains: two branches in line, tested together before they join. A short clip." %}
+</div>
+</div></section>
+
+<section class="band soft" id="agents"><div class="wrap two">
+<div class="say">
+<h2>When an agent does the deploy</h2>
+<p>A script or a coding agent can prepare a change faster than you can read it. So the rule is the same for everybody: whoever proposes it, a person sees the plan and approves its hash<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>Every command answers in JSON and has one of four exit codes. "Approval required" is one of them, so an agent knows when to stop and ask.</p>
+<p class="more"><a href="https://docs.pynenc.org/projects/piceli/en/latest/agents.html">Rules and commands for agents</a></p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Exit code</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Done</td></tr>
+<tr><td>1</td><td>It ran, and it is not healthy</td></tr>
+<tr><td>2</td><td>Refused before any change, with a code to look up</td></tr>
+<tr><td>3</td><td>Nothing ran: show the plan to a person and wait</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="fit"><div class="wrap">
+<h2>Is it for you? <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<div class="two even">
+<div><h3>Yes, if</h3><ul class="facts">
+<li>somebody must approve exactly what changes in the cluster</li>
+<li>your team writes Python and is tired of templates</li>
+<li>you share a cluster with other people and tools</li>
+<li>you want to test your deployment code without a cluster</li>
+</ul></div>
+<div><h3>Take something else, if you need</h3><ul class="facts">
+<li>to publish a package that others install: Helm</li>
+<li>databases and cloud services of every kind: Pulumi or Terraform</li>
+<li>a tool with years of production behind it, today</li>
+</ul></div>
+</div>
+<div class="note"><p><strong>Piceli is pre-alpha.</strong> Commands and interfaces change between releases, always with an entry in the changelog. The <a href="https://docs.pynenc.org/projects/piceli/en/latest/when_to_use.html">fit guide</a> lists what is missing.</p></div>
+</div></section>
+
+<section class="band soil" id="deeper"><div class="wrap">
+<h2>Go deeper <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<div class="deeper">
+<div><h3>Run something</h3><ul>
+<li><a href="https://docs.pynenc.org/projects/piceli/en/latest/getting_started/index.html">A first app on a throwaway cluster</a></li>
+<li><a href="https://github.com/pynenc/piceli/tree/main/examples/reference">A complete app, from build to checks</a></li>
+<li><a href="https://github.com/pynenc/piceli/tree/main/examples/comparisons">One app in five tools</a></li>
+<li><a href="https://docs.pynenc.org/projects/piceli/en/latest/migrate_from_kubectl.html">Start from what already runs</a></li>
+</ul></div>
+<div><h3>Read the tests</h3><ul>
+<li><a href="https://github.com/pynenc/piceli/blob/main/tests/acceptance/test_kill_resume.py">Killed at every write</a></li>
+<li><a href="https://github.com/pynenc/piceli/blob/main/tests/acceptance/test_apply_cli.py">Refusals of apply</a></li>
+<li><a href="https://github.com/pynenc/piceli/blob/main/tests/acceptance/test_adoption.py">Objects that belong to others</a></li>
+<li><a href="https://docs.pynenc.org/projects/piceli/en/latest/testing.html">The fake Kubernetes, for your tests too</a></li>
+</ul></div>
+<div><h3>Read the manual</h3><ul>
+<li><a href="https://docs.pynenc.org/projects/piceli/en/latest/overview.html">The idea and the engine</a></li>
+<li><a href="https://docs.pynenc.org/projects/piceli/en/latest/typed_apps.html">Apps in Python</a></li>
+<li><a href="https://docs.pynenc.org/projects/piceli/en/latest/ui.html">The web interface</a></li>
+<li><a href="https://docs.pynenc.org/projects/piceli/en/latest/reference/cli.html">Every command</a></li>
+<li><a href="https://docs.pynenc.org/projects/piceli/en/latest/roadmap.html">What is stable and what is not</a></li>
+</ul></div>
+<div><h3>The rest of the family</h3><ul>
+<li><a href="/rustvello/">Rustvello</a>, background tasks to deploy with it</li>
+<li><a href="/pynenc/">Pynenc</a>, distributed Python tasks</li>
+<li><a href="https://github.com/pynenc/piceli/issues">Ask or report something</a></li>
+</ul></div>
+</div>
+</div></section>

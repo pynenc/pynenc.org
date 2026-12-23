@@ -1,0 +1,12 @@
+<div class="demo sea" data-demo="sources">
+<ul class="layers">
+<li><label><input type="checkbox"><span>Environment variable<br><code>CONFIG__CONFIGSHOP__PORT=8500</code></span><output>wins</output></label></li>
+<li><label><input type="checkbox" checked><span>File named in the environment<br><code>CONFIG__FILEPATH=prod.toml</code> <code>port = 8400</code></span><output>wins</output></label></li>
+<li><label><input type="checkbox" checked><span>File named in the code<br><code>shop.toml</code> <code>port = 8300</code></span><output>wins</output></label></li>
+<li><label><input type="checkbox"><span>Your <code>pyproject.toml</code><br><code>[tool.shop]</code> <code>port = 8200</code></span><output>wins</output></label></li>
+<li><label><input type="checkbox" checked disabled><span>Default in the class<br><code>port = ConfigField(8080)</code></span><output>wins</output></label></li>
+</ul>
+<pre class="term">port = 8400 [from: ENV_FILEPATH]</pre>
+<p class="demo-foot"><span>Switch the sources on and off. The answers were recorded from Cistell, all 16 combinations.</span></p>
+<script type="application/json">{{ site.data.cistell_sources | jsonify }}</script>
+</div>

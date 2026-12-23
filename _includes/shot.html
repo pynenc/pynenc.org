@@ -1,0 +1,5 @@
+{%- comment -%} A screenshot or clip that opens large. src, alt, w, h, cap, tall {%- endcomment -%}
+<figure class="shot{% if include.tall %} shot-tall{% endif %}">
+<div class="shot-frame"><img class="lightbox-target" loading="lazy" src="{{ include.src }}" width="{{ include.w }}" height="{{ include.h }}" alt="{{ include.alt }}"></div>
+{% if include.cap %}<figcaption>{{ include.cap }}</figcaption>{% endif %}
+</figure>

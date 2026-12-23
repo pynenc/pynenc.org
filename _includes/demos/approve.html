@@ -1,0 +1,9 @@
+<div class="demo" data-demo="approve">
+<div class="pick"></div>
+{% for s in site.data.piceli_session %}<template data-name="{{ s.name }}" data-say="{{ s.say }}">{{ s.text | xml_escape | replace: "failed: ", "<span class='del'>failed:</span> " | replace: "~ /", "<span class='hot'>~</span> /" | replace: "ready", "<span class='add'>ready</span>" }}</template>
+{% endfor %}
+<pre class="term wrap-lines" tabindex="0">{{ site.data.piceli_session[0].text | xml_escape }}</pre>
+<noscript>{% for s in site.data.piceli_session offset:1 %}<pre class="term wrap-lines">{{ s.text | xml_escape }}</pre>{% endfor %}</noscript>
+<p class="say-now" aria-live="polite">{{ site.data.piceli_session[0].say }}</p>
+<p class="demo-foot"><span>Recorded from the real command against the fake Kubernetes that ships with Piceli. Hashes are shortened, and so are the flags that name the cluster.</span></p>
+</div>

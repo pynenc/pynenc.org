@@ -12,7 +12,7 @@ pynenc.org is home to four open-source projects, all under the MIT License:
 - [Rustvello](/rustvello/): background tasks for Python and Rust that survive a crash
 - [Pynenc](/pynenc/): a Python framework for distributed tasks
 - [Piceli](/piceli/): approve exactly what will change in your Kubernetes cluster
-- [Cistell](https://github.com/pynenc/cistell): configuration that tells you where each value came from
+- [Cistell](/cistell/): configuration that tells you where each value came from
 
 ## What is Pynenc?
 

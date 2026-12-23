@@ -332,7 +332,7 @@ anyone calling them, with the upstream invocation visible as the cause.
 Pynmon connects emitted events, matched conditions, trigger runs, atomic
 services, and the invocations they create. The screenshots above use those
 views to keep each sample's cause-and-effect chain visible; see the
-[Pynmon monitoring guide](https://docs.pynenc.org/monitoring/index.html) for
+[Pynmon monitoring guide](https://docs.pynenc.org/en/latest/monitoring/index.html) for
 the full timeline, event, invocation, and runner views.
 
 ## What the trigger system is *not* (yet)

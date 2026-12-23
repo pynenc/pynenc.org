@@ -1,0 +1,163 @@
+---
+layout: landing
+project: cistell
+title: "Cistell: settings that say where they came from"
+description: "Cistell reads settings from defaults, files and environment variables in one fixed order, and tells you which one won. For Python and Rust, with secrets kept out of your logs."
+share-description: "Cistell reads settings from defaults, files and environment variables in one fixed order, and tells you which one won. For Python and Rust, with secrets kept out of your logs."
+share-img: /assets/img/share/cistell.jpg
+permalink: /cistell/
+depths:
+  - [start, Start here]
+  - [sources, Which source wins]
+  - [files, One name per source]
+  - [secrets, Secrets stay secret]
+  - [combine, Bigger projects]
+  - [rust, The same in Rust]
+  - [inside, Under the hood]
+  - [fit, Is it for you?]
+  - [deeper, Go deeper]
+---
+<div class="wrap hero hero-two">
+<div>
+<h1>Settings that say where they came from</h1>
+<p class="lead-text">It works on your laptop and talks to the wrong database in production. Cistell reads your settings from defaults, files and environment variables, and tells you for each one which of them won<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p class="install"><code>pip install cistell</code> <code>cargo add cistell-core</code></p>
+<p class="links"><a class="main" href="#start">Start here</a><a href="https://docs.pynenc.org/projects/cistell/en/latest/">Documentation</a><a href="https://github.com/pynenc/cistell">GitHub</a></p>
+</div>
+<div class="logo-tile p-cistell"><img src="/assets/img/family/cistell.webp" width="520" height="520" alt="Cistell logo: a wicker basket full of mushrooms"></div>
+</div>
+
+<section class="band soft" id="start"><div class="wrap two">
+<div class="say">
+<h2>Start with a class</h2>
+<p>List your settings with their defaults. That is the whole setup. Everything else, from an environment variable to a file on the server, can change them later without touching the code<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>Environment variables are text, but the port arrives as a number, because its default is one. A value that does not fit is an error at the start of the program and not in the middle of the night.</p>
+<p>Then ask <code>explain()</code>. Print it when your app starts, and the next "which config is this?" is answered in the log.</p>
+</div>
+{% include example.html file="cistell/settings" cmd="CONFIG__PORT=9000 CONFIG__CONFIGSHOP__API_KEY=not-shown python settings.py" %}
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>Which source wins? <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>The order never changes: what is closer to the running program wins over what is further away. Switch the sources on and off and read the answer.</p>
+{% include demos/sources.html %}
+</div></section>
+
+<section class="band soft" id="files"><div class="wrap">
+<h2>One name per source <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<p>The names follow from the class, so there is nothing to register. For a class <code>ConfigShop</code> with a field <code>port</code>:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Where you write it</th><th>What you write</th><th>Who it is for</th></tr></thead>
+<tbody>
+<tr><td>Environment, one class</td><td><code>CONFIG__CONFIGSHOP__PORT=8500</code></td><td>Only <code>ConfigShop</code></td></tr>
+<tr><td>Environment, all classes</td><td><code>CONFIG__PORT=8500</code></td><td>Every class with a field <code>port</code></td></tr>
+<tr><td>A file, chosen by the server</td><td><code>CONFIG__FILEPATH=prod.toml</code></td><td>Whoever runs the app</td></tr>
+<tr><td>A file, chosen by the code</td><td><code>ConfigShop(config_filepath="shop.toml")</code></td><td>Whoever writes the app</td></tr>
+<tr><td><code>pyproject.toml</code></td><td><code>[tool.shop]</code> <code>port = 8200</code></td><td>The project in development</td></tr>
+</tbody></table></div>
+<p>Files can be TOML, YAML or JSON. The same settings in each:</p>
+<div class="tabs">
+<div class="tab" data-tab="TOML"><div><h3>prod.toml</h3><p>A value on top counts for every class. A value under the name of a class counts for that class only.</p></div><pre class="term solo" tabindex="0">port = 8600
+
+[shop]
+host = "0.0.0.0"</pre></div>
+<div class="tab" data-tab="YAML"><div><h3>prod.yaml</h3><p>The same two levels, in YAML.</p></div><pre class="term solo" tabindex="0">port: 8600
+shop:
+  host: 0.0.0.0</pre></div>
+<div class="tab" data-tab="JSON"><div><h3>prod.json</h3><p>And in JSON, for the tools that write it.</p></div><pre class="term solo" tabindex="0">{"port": 8600, "shop": {"host": "0.0.0.0"}}</pre></div>
+</div>
+</div></section>
+
+<section class="band" id="secrets"><div class="wrap two">
+<div class="say">
+<h2>Secrets stay secret</h2>
+<p>The easiest way to leak a password is to print the settings. Mark a field as secret, and it stays out of <code>print</code>, out of <code>explain()</code> and out of the dictionary you send to your logs<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>Your code still reads the real value with <code>settings.api_key</code>, and <code>explain()</code> still says where it came from. That is usually the question.</p>
+</div>
+<pre class="term solo" tabindex="0"><span class="ps">&gt;&gt;&gt;</span> settings
+ConfigShop(<span class="hot">api_key=&lt;secret&gt;</span>, host='127.0.0.1', port=8080)
+<span class="ps">&gt;&gt;&gt;</span> settings.safe_dict()
+{<span class="hot">'api_key': '&lt;secret&gt;'</span>, 'host': '127.0.0.1', 'port': 8080}
+<span class="ps">&gt;&gt;&gt;</span> print(settings.explain())
+<span class="hot">api_key = &lt;secret&gt; [from: env var 'CONFIG__CONFIGSHOP__API_KEY']</span>
+host = 127.0.0.1 [from: default]
+port = 8080 [from: default]</pre>
+</div></section>
+
+<section class="band soft" id="combine"><div class="wrap two flip">
+{% include example.html file="cistell/combine" cmd="CONFIG__CONFIGREDIS__REDIS_HOST=redis-1 python combine.py" %}
+<div class="say">
+<h2>Bigger projects, smaller classes</h2>
+<p>Settings grow with the project. Keep one small class per part and combine them where they meet. Each field remembers the class it belongs to, so its names in files and variables stay the same<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>Pynenc does this at full size: about 80 settings in small classes, and every plugin adds its own without knowing the others.</p>
+<p class="more"><a href="https://github.com/pynenc/pynenc/tree/main/pynenc/conf">How Pynenc uses it</a></p>
+</div>
+</div></section>
+
+<section class="band" id="rust"><div class="wrap">
+<h2>The same in Rust <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<div class="two">
+<div class="say">
+<p>One derive on a struct, and the compiler checks the rest: a field without a default, a wrong attribute or a missing prefix does not build.</p>
+<p>A secret has its own type, <code>Secret&lt;String&gt;</code>. Printing it shows nothing, and code that needs the value has to ask for it by name.</p>
+<p>TOML is on by default. YAML, JSON, serde and wiping secrets from memory are features you switch on.</p>
+<p class="more"><a href="https://crates.io/crates/cistell-core">cistell-core on crates.io</a></p>
+</div>
+<div class="ex"><p class="ex-name">src/main.rs</p><div class="language-rust highlighter-rouge"><div class="highlight">{% highlight rust %}{% include examples/cistell/main.rs.txt %}{% endhighlight %}</div></div>
+<pre class="term" tabindex="0"><span class="ps">$</span> API_KEY=not-shown MYAPP__SERVER__PORT=9000 cargo run
+{% capture rust_out %}{% include examples/cistell/main.rs.out %}{% endcapture %}{{ rust_out | xml_escape }}</pre></div>
+</div>
+</div></section>
+
+<section class="band soft" id="inside"><div class="wrap">
+<h2>Under the hood <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<div class="ideas">
+<div><h3>Rust in both</h3><p>The search through the sources is compiled Rust, also in the Python package. Ready-made wheels cover Linux, macOS and Windows.</p></div>
+<div><h3>No dependencies in Python</h3><p>Reading TOML, YAML and JSON is part of the package. Installing Cistell installs Cistell.</p></div>
+<div><h3>The origin is data</h3><p><code>explain()</code> is for people. <code>field_info("port")</code> gives your code the same facts: the source, and whether it is a secret.</p></div>
+<div><h3>Typed, and checked</h3><p>The package ships its types, so your editor knows that a port is a number.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="fit"><div class="wrap">
+<h2>Is it for you? <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<div class="two even">
+<div><h3>Yes, if</h3><ul class="facts">
+<li>your settings come from more than one place</li>
+<li>you want to know in seconds which place won</li>
+<li>you write a library whose users bring their own files and variables</li>
+<li>the same settings are read by Python and by Rust</li>
+</ul></div>
+<div><h3>Take something else, if you need</h3><ul class="facts">
+<li>rules between fields, nested models or data from an API: Pydantic, with pydantic-settings</li>
+<li>a place to store secrets: Vault, or the one of your cloud. Cistell only keeps them out of sight</li>
+<li>Python older than 3.12</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band soil" id="deeper"><div class="wrap">
+<h2>Go deeper <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<div class="deeper">
+<div><h3>Run something</h3><ul>
+<li><a href="https://github.com/pynenc/pynenc.org/tree/main/_includes/examples/cistell">Every example on this page</a></li>
+<li><a href="https://github.com/pynenc/pynenc.org/blob/main/scripts/cistell_sources.py">The script behind the switches</a></li>
+</ul></div>
+<div><h3>Read the tests</h3><ul>
+<li><a href="https://github.com/pynenc/cistell/blob/main/crates/cistell-core/tests/full_priority.rs">A value in every source, one winner</a></li>
+<li><a href="https://github.com/pynenc/cistell/tree/main/crates/cistell-core/tests/ui">Mistakes that must not compile</a></li>
+<li><a href="https://github.com/pynenc/cistell/blob/main/tests/unit/test_provenance.py">Where did it come from?</a></li>
+<li><a href="https://github.com/pynenc/cistell/blob/main/tests/unit/test_multi_inheritance.py">Classes that combine</a></li>
+</ul></div>
+<div><h3>Read the manual</h3><ul>
+<li><a href="https://docs.pynenc.org/projects/cistell/en/latest/getting_started/index.html">Getting started</a></li>
+<li><a href="https://docs.pynenc.org/projects/cistell/en/latest/usage_guide/index.html">Usage guide</a></li>
+<li><a href="https://github.com/pynenc/cistell/blob/main/CHANGELOG.md">Changelog</a></li>
+</ul></div>
+<div><h3>Who uses it</h3><ul>
+<li><a href="/pynenc/">Pynenc</a>, for all its settings</li>
+<li><a href="/rustvello/">Rustvello</a>, in Rust</li>
+<li><a href="https://github.com/pynenc/cistell/issues">You? Tell us what is missing</a></li>
+</ul></div>
+</div>
+</div></section>

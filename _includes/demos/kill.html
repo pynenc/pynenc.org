@@ -1,0 +1,7 @@
+<div class="demo" data-demo="kill">
+{% for i in (1..3) %}<div class="lane"><b>worker-{{ i }}</b><svg role="img" aria-label="Orders that worker-{{ i }} runs"></svg><button type="button">Kill it</button></div>
+{% endfor %}
+<p class="say-now" aria-live="polite">Three workers share the orders of a shop.</p>
+<div class="score"><span><b data-n="a">0</b>orders accepted</span><span><b data-n="d">0</b>finished</span><span><b data-n="l">0</b>lost</span></div>
+<p class="demo-foot"><span>Blue is running, green is done, the dashed bar is a dead worker, orange is the order that runs again.</span><span>A drawing of the idea. <a href="/rustvello/#crash">The real one, in a terminal</a></span></p>
+</div>

@@ -31,7 +31,11 @@ make serve     # jekyll serve --livereload → opens http://localhost:4000
 
 ```
 _config.yml          # Site-wide settings (theme, nav, colours, social links)
-index.markdown       # Main landing page content
+index.markdown       # Home page, Rustvello first
+rustvello.markdown   # /rustvello/
+pynenc.markdown      # /pynenc/
+piceli.markdown      # /piceli/
+page2.html           # Old address, sends readers to /blog/
 about.markdown       # About page
 _posts/              # Blog posts (YYYY-MM-DD-title.markdown)
 assets/img/          # Images (logo, avatar)

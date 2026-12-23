@@ -13,7 +13,7 @@ remote_theme: daattali/beautiful-jekyll@6.0.1
 ############################
 
 # Name of website
-title: Pynenc
+title: pynenc.org
 
 # Your name to show in the footer
 author: Jose Diaz
@@ -22,7 +22,7 @@ author: Jose Diaz
 lang: en
 
 # Site description
-description: "A distributed async task framework for Python. Automatic crash recovery, per-account concurrency control, zero-rewrite task distribution."
+description: "Open-source tools for Python and Rust: Rustvello, background tasks that survive a crash; Pynenc; Piceli; and Cistell."
 
 # Twitter / X handle — enables twitter:site and twitter:creator meta tags
 # summary_large_image shows the full share-img preview in Twitter/X cards
@@ -45,9 +45,11 @@ url: "https://pynenc.org"
 
 navbar-links:
   # About Me: "aboutme"
-  "<i class='fas fa-newspaper' aria-hidden='true'></i>&nbsp;Publications": "/blog"
-  "<i class='fas fa-book' aria-hidden='true'></i>&nbsp;Docs": "https://docs.pynenc.org/"
-  "<i class='fab fa-github' aria-hidden='true'></i>&nbsp;GitHub": "https://github.com/pynenc/pynenc"
+  "Rustvello": "/rustvello/"
+  "Pynenc": "/pynenc/"
+  "Piceli": "/piceli/"
+  "Blog": "/blog/"
+  "<i class='fab fa-github' aria-hidden='true'></i>&nbsp;GitHub": "https://github.com/pynenc"
   # Author's home: "https://deanattali.com"
 
 
@@ -112,7 +114,7 @@ social-network-links:
 
 # If you want your website to generate an RSS feed, provide a description
 # The URL for the feed will be https://<your_website>/feed.xml
-rss-description: A task management system for complex distributed orchestration
+rss-description: Articles about Rustvello, Pynenc, Piceli and Cistell
 
 
 ###########################
@@ -151,7 +153,7 @@ edit_page_button: true
 navbar-var-length: false
 
 # The keywords to associate with your website, for SEO purposes
-keywords: "python,orchestration,distributed systems,task management,pynenc"
+keywords: "rustvello,background tasks,task queue,python,rust,sqlite,postgresql,pynenc,piceli"
 
 
 ######################################
@@ -300,7 +302,6 @@ timezone: "Europe/Zurich"
 markdown: kramdown
 highlighter: rouge
 permalink: /:year-:month-:day-:title/
-paginate: 5
 
 kramdown:
   input: GFM
@@ -337,7 +338,6 @@ exclude:
   - vendor/
 
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
 
 

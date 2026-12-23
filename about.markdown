@@ -1,9 +1,18 @@
 ---
 layout: page
 title: About
-subtitle: The story behind Pynenc
+subtitle: Who makes these tools, and the story behind Pynenc
 permalink: /about/
 ---
+
+## The projects
+
+pynenc.org is home to four open-source projects, all under the MIT License:
+
+- [Rustvello](/rustvello/): background tasks for Python and Rust that survive a crash
+- [Pynenc](/pynenc/): a Python framework for distributed tasks
+- [Piceli](/piceli/): approve exactly what will change in your Kubernetes cluster
+- [Cistell](https://github.com/pynenc/cistell): configuration that tells you where each value came from
 
 ## What is Pynenc?
 
@@ -18,7 +27,7 @@ Distributed task systems like Celery excel at simple fire-and-forget jobs. Pynen
 - **Automatic deadlock prevention** — tasks that depend on each other are paused and resumed automatically
 - **Concurrency modes** — four levels of deduplication (`DISABLED`, `TASK`, `ARGUMENTS`, `KEYS`) so you never run duplicate work
 - **Invocation state machine** — every task call has an auditable lifecycle with ownership tracking and automatic recovery
-- **Deterministic workflows** — multi-step workflows replay from stored results and resume from exact failure points
+- **Deterministic workflows** — a retried workflow runs its body again and reuses the child tasks that already finished
 - **Declarative triggers** — cron, event-driven, and task-status conditions composable with AND/OR logic
 - **First-class observability** — built-in web monitoring (Pynmon) with SVG timelines, family trees, and an interactive log explorer
 

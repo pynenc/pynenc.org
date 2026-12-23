@@ -30,6 +30,8 @@ FAST = {
     "PYNENC__ATOMIC_SERVICE_SPREAD_MARGIN_MINUTES": "0",
     "PYNENC__ATOMIC_SERVICE_MAX_START_SLOT_FRACTION": "1.0",
 }
+# Fires every 10 seconds for 25 seconds: two or three lines, by the second it starts.
+REPEATS = {"rustvello/schedule"}
 ENV = {
     "cistell/settings": {"CONFIG__PORT": "9000", "CONFIG__CONFIGSHOP__API_KEY": "not-shown"},
     "cistell/combine": {"CONFIG__CONFIGREDIS__REDIS_HOST": "redis-1"},
@@ -116,7 +118,8 @@ def main() -> int:
             expected = EXAMPLES / f"{name}.out"
             if not error and "--update" in sys.argv:
                 expected.write_text(out)
-            same = not error and expected.exists() and sorted(expected.read_text().split("\n")) == sorted(out.split("\n"))
+            lines = set if name in REPEATS else sorted
+            same = not error and expected.exists() and lines(expected.read_text().split("\n")) == lines(out.split("\n"))
             failed += not same
             print("ok  " if same else "FAIL", name, error or ("" if same else f"\n{out}"))
     return 1 if failed else 0

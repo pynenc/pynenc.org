@@ -235,8 +235,8 @@ to the compensating task, not buried inside the failing task or wired with
 ![Pynmon timeline showing an exception-triggered compensation task](/assets/img/posts/2026-06-06-declarative-event-driven-tasks-in-python-05-exception-compensation.png)
 
 This is the *reactive* half of the Saga pattern. The *transactional* half —
-deterministic multi-step distributed transactions with resume-from-failure
-semantics across worker restarts — is what pynenc's workflow system covers.
+deterministic multi-step processes whose retries reuse the child tasks that
+already finished — is what pynenc's workflow system covers.
 That is a separate concern and a separate article.
 
 ## 6. Composite AND with heterogeneous conditions
@@ -340,8 +340,8 @@ the full timeline, event, invocation, and runner views.
 - **Not a deterministic multi-step transaction system.** A trigger is a
   reaction; if the reacting task crashes, pynenc retries that task, but the
   chain across triggers is not a single transaction. For deterministic
-  multi-step pipelines with resume-from-failure, see pynenc's workflow
-  system.
+  multi-step pipelines whose retries reuse finished child tasks, see pynenc's
+  workflow system.
 - **No built-in event replay.** Events fire and reach matching conditions
   once. Replay-on-restart is a separate concern.
 - **Conservative per-tick processing of fan-out.** If a task emits many

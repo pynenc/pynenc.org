@@ -522,3 +522,52 @@ img.shroom-accent:hover {
     pointer-events: auto;
   }
 }
+
+/* ── Home page: buttons and product cards ───── */
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.6rem 0 2.4rem;
+}
+.cta {
+  border: 1px solid #C05B38;
+  border-radius: 6px;
+  padding: 0.5rem 1.1rem;
+  font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cta:hover,
+.cta:focus {
+  background: #faf1ed;
+  text-decoration: none;
+}
+.cta-main,
+.cta-main:visited {
+  background: #A84A2A;
+  border-color: #A84A2A;
+  color: #fff;
+}
+.cta-main:hover,
+.cta-main:focus {
+  background: #8a3a1f;
+  color: #fff;
+}
+a.product-card {
+  color: inherit;
+  display: block;
+  text-decoration: none;
+}
+a.product-card h4 {
+  color: #A84A2A;
+}
+a.product-card:focus-visible,
+.cta:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+.pynmon-screenshot[height] {
+  height: auto; /* width and height only reserve the space */
+}

@@ -141,7 +141,8 @@ depths:
 <p>These are cut short. There is <a href="https://github.com/pynenc/samples/tree/main/celery_before_after">a sample with a small shop written both ways</a>. One command sends the same order through both, then kills a worker in the middle of a payment. The <a href="https://github.com/pynenc/rustvello/blob/main/docs/migrating-from-celery.md">migration guide</a> goes through Celery feature by feature, including the ones Rustvello does not have, such as <code>eta</code>, <code>rate_limit</code> and Django support.</p>
 </div></section>
 
-<section class="band" id="rust"><div class="wrap two">
+<section class="band" id="rust"><div class="wrap">
+<div class="two">
 <div class="say">
 <h2>The same in Rust</h2>
 <p>Rustvello is a Rust library first. A task is a function with an attribute, checked by the compiler, and <code>async fn</code> works too<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
@@ -151,6 +152,14 @@ depths:
 <p class="more"><a href="https://crates.io/crates/rustvello">rustvello on crates.io</a></p>
 </div>
 <div class="ex"><p class="ex-name">src/main.rs</p><div class="language-rust highlighter-rouge"><div class="highlight">{% highlight rust %}{% include examples/rustvello/first.rs.txt %}{% endhighlight %}</div></div></div>
+</div>
+<h3 style="margin-top:3rem">One Rust task in a Python app</h3>
+<p>One task keeps a processor busy, and the rest of your app is fine in Python. Write that one in Rust. Python says what it is called and what it takes, and calls it like any other task.</p>
+<div class="two even">
+<div class="ex"><p class="ex-name">The web app, in Python</p><div class="language-python highlighter-rouge"><div class="highlight">{% highlight python %}{% include examples/rustvello/mixed.py.txt %}{% endhighlight %}</div></div></div>
+<div class="ex"><p class="ex-name">The worker, in Rust</p><div class="language-rust highlighter-rouge"><div class="highlight">{% highlight rust %}{% include examples/rustvello/mixed.rs.txt %}{% endhighlight %}</div></div></div>
+</div>
+<p>If no Rust worker runs, the trip waits in the queue and the web app keeps accepting new ones. <a href="https://github.com/pynenc/samples/tree/main/web_app_rust_task">The complete sample</a> starts all of it with one command, and kills the Rust worker in the middle of a trip.</p>
 </div></section>
 
 <section class="band soft" id="fit"><div class="wrap">
@@ -179,6 +188,7 @@ depths:
 <li><a href="/assets/examples/crash_demo.py">The crash demo</a>, one Python file</li>
 <li><a href="https://github.com/pynenc/samples/tree/main/agent_survives_kill">An AI agent that survives <code>kill -9</code></a></li>
 <li><a href="https://github.com/pynenc/samples/tree/main/celery_before_after">A shop in Celery and in Rustvello</a></li>
+<li><a href="https://github.com/pynenc/samples/tree/main/web_app_rust_task">A Python web app with one Rust task</a></li>
 <li><a href="https://github.com/pynenc/pynenc.org/tree/main/_includes/examples/rustvello">Every example on this page</a></li>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/crates/rustvello/examples/network_worker.rs">Workers over the network</a>, in Rust</li>
 </ul></div>

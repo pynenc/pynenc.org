@@ -1,0 +1,8 @@
+@app.foreign_task(TaskLanguage.Rust, module="planner")
+def plan_trip(stops: list[dict]) -> dict: ...
+
+@web.post("/trips", status_code=202)
+def new_trip(new: NewTrip):
+    # runs in a Rust worker
+    trip = plan_trip(new.model_dump()["stops"])
+    return {"id": str(trip.id)}

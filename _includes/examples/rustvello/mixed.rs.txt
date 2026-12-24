@@ -1,0 +1,7 @@
+#[rustvello::task(module = "planner", blocking = true)]
+fn plan_trip(stops: Vec<Stop>) -> Trip {
+    // tries every order of the stops
+}
+
+// main(): the same database, and then
+app.into_runner().run().await?;

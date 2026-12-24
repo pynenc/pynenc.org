@@ -32,6 +32,7 @@ FAST = {
 }
 # Fires every 10 seconds for 25 seconds: two or three lines, by the second it starts.
 REPEATS = {"rustvello/schedule"}
+EXTRAS = {"rustvello/agent": "rustvello[pydantic-ai]"}
 ENV = {
     "cistell/settings": {"CONFIG__PORT": "9000", "CONFIG__CONFIGSHOP__API_KEY": "not-shown"},
     "cistell/combine": {"CONFIG__CONFIGREDIS__REDIS_HOST": "redis-1"},
@@ -54,7 +55,7 @@ def stop(process: subprocess.Popen[str]) -> str:
 
 def plain(name: str, folder: Path) -> str:
     package, _, module = name.partition("/")
-    process = run(["python", f"{module}.py"], package, folder, ENV.get(name, {}))
+    process = run(["python", f"{module}.py"], EXTRAS.get(name, package), folder, ENV.get(name, {}))
     try:
         out, err = process.communicate(timeout=120)
     except subprocess.TimeoutExpired:

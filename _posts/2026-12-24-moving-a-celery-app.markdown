@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "Moving a Celery app"
 subtitle: "One small shop, written with Celery and with Rustvello. Then we killed the workers of both in the middle of a payment."
 date: 2026-12-24 12:00:00 +0000

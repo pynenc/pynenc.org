@@ -1,3 +1,5 @@
+import time
+
 from rustvello import App
 
 app = App(backend="sqlite", db_path="./shop.db")
@@ -5,27 +7,18 @@ app = App(backend="sqlite", db_path="./shop.db")
 
 @app.task(max_retries=3)
 def price(sku: str) -> int:
+    time.sleep(1)  # ask the supplier
     return {"apple": 3, "kiwi": 5, "melon": 9}[sku]
-
-
-@app.task
-def total(results: list[int], currency: str) -> str:
-    return f"{sum(results)} {currency}"
-
-
-@app.task
-def receipt(result: int, order_id: str) -> str:
-    return f"{order_id} costs {result}"
 
 
 if __name__ == "__main__":
     app.run(num_workers=3, block=False)
+    start = time.time()
 
-    # all three prices, then one total
-    basket = price.submit_many([{"sku": s} for s in ("apple", "kiwi", "melon")])
-    print(app.chord(basket, total, currency="EUR").result(timeout=30))
+    # three questions at the same time, and one wait for all answers
+    basket = [price(sku) for sku in ("apple", "kiwi", "melon")]
+    prices = app.wait_results(basket, timeout=30)
 
-    # one price, then its receipt
-    steps = app.chain(price("melon"), (receipt, {"order_id": "order-7"}))
-    print(steps.result(timeout=30))
+    print(sum(prices), "EUR")
+    print("less than 3 seconds:", time.time() - start < 3)
     app.stop()

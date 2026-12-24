@@ -571,3 +571,15 @@ a.product-card:focus-visible,
 .pynmon-screenshot[height] {
   height: auto; /* width and height only reserve the space */
 }
+
+/* A wide table scrolls inside the post, not the whole page */
+@media (max-width: 767px) {
+  .blog-post table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .blog-post table td:last-child {
+    min-width: 13rem;
+  }
+}

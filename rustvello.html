@@ -138,7 +138,7 @@ depths:
 <div class="ex"><p class="ex-name">Celery</p><div class="language-python highlighter-rouge"><div class="highlight">{% highlight python %}{% include examples/rustvello/celery_before.py.txt %}{% endhighlight %}</div></div></div>
 <div class="ex"><p class="ex-name">Rustvello</p><div class="language-python highlighter-rouge"><div class="highlight">{% highlight python %}{% include examples/rustvello/celery_after.py.txt %}{% endhighlight %}</div></div></div>
 </div>
-<p>These are cut short. The repository has <a href="https://github.com/pynenc/rustvello/tree/main/py-rustvello/examples/celery_migration">the complete pair</a>, a small shop written both ways, and the tests run both. The <a href="https://github.com/pynenc/rustvello/blob/main/docs/migrating-from-celery.md">migration guide</a> goes through Celery feature by feature, including the ones Rustvello does not have, such as <code>eta</code>, <code>rate_limit</code> and Django support.</p>
+<p>These are cut short. There is <a href="https://github.com/pynenc/samples/tree/main/celery_before_after">a sample with a small shop written both ways</a>. One command sends the same order through both, then kills a worker in the middle of a payment. The <a href="https://github.com/pynenc/rustvello/blob/main/docs/migrating-from-celery.md">migration guide</a> goes through Celery feature by feature, including the ones Rustvello does not have, such as <code>eta</code>, <code>rate_limit</code> and Django support.</p>
 </div></section>
 
 <section class="band" id="rust"><div class="wrap two">
@@ -178,9 +178,9 @@ depths:
 <div><h3>Run something</h3><ul>
 <li><a href="/assets/examples/crash_demo.py">The crash demo</a>, one Python file</li>
 <li><a href="https://github.com/pynenc/samples/tree/main/agent_survives_kill">An AI agent that survives <code>kill -9</code></a></li>
+<li><a href="https://github.com/pynenc/samples/tree/main/celery_before_after">A shop in Celery and in Rustvello</a></li>
 <li><a href="https://github.com/pynenc/pynenc.org/tree/main/_includes/examples/rustvello">Every example on this page</a></li>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/crates/rustvello/examples/network_worker.rs">Workers over the network</a>, in Rust</li>
-<li><a href="https://github.com/pynenc/rustvello/tree/main/py-rustvello/examples/celery_migration">A shop in Celery and in Rustvello</a></li>
 </ul></div>
 <div><h3>Read the tests</h3><ul>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/crates/rustvello/tests/publication_crash_acceptance.rs">Killed at 32 points</a></li>

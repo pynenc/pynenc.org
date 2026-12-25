@@ -118,8 +118,9 @@ It kills an AI agent's worker twice, and only the interrupted call runs again.
 These suites run before each release. If one fails, the release is not
 published. The [guarantee matrix](https://github.com/pynenc/rustvello/blob/main/docs/guarantees.md)
 shows what we promise for each database, and a cell may say "guaranteed" only if
-it names the tests that prove it. Redis, MongoDB and RabbitMQ do not have these
-kill tests, so for crashes their cells say "best effort" or "not supported".
+it names the tests that prove it. Redis and RabbitMQ do not have these kill tests, so
+for crashes their cells say "best effort" or "not supported". MongoDB has them since
+version 0.17, when it runs as a replica set.
 
 ## What the kills do not prove
 

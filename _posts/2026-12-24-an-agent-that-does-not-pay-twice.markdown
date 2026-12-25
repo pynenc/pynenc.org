@@ -111,7 +111,7 @@ stands for your provider's library.
 - Your agent answers in two seconds and nothing is lost when it fails: you need none of this.
 
 Rustvello is young. The version starts with 0, and interfaces can still change. Its promises
-hold on SQLite and PostgreSQL, and are weaker on other databases. The
+hold on SQLite, PostgreSQL and a MongoDB replica set, and are weaker on other databases. The
 [guarantee matrix](https://github.com/pynenc/rustvello/blob/main/docs/guarantees.md) lists
 them, with the test behind each one.
 

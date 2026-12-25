@@ -101,17 +101,18 @@ depths:
 <div><h3>While the result is stored</h3><ul><li>before_begin</li><li>status_history</li><li>payload</li><li>terminal_effects</li><li>before_commit</li><li>after_commit</li></ul></div>
 <div><h3>While a dead worker is replaced</h3><ul><li>before_begin</li><li>recovery_status</li><li>status_history</li><li>queue</li><li>before_commit</li><li>after_commit</li></ul></div>
 </div>
-<p><a href="https://github.com/pynenc/rustvello/blob/main/crates/rustvello/tests/publication_crash_acceptance.rs">Read the test</a>. PostgreSQL, schedules, delayed retries, saved steps, sleeps and signals have <a href="https://github.com/pynenc/rustvello/blob/main/docs/guarantees.md">kill tests of their own</a>. If one of them fails, the release does not ship.</p>
+<p><a href="https://github.com/pynenc/rustvello/blob/main/crates/rustvello/tests/publication_crash_acceptance.rs">Read the test</a>. PostgreSQL, MongoDB, schedules, delayed retries, saved steps, sleeps, signals and rate limits have <a href="https://github.com/pynenc/rustvello/blob/main/docs/guarantees.md">kill tests of their own</a>. If one of them fails, the release does not ship.</p>
 <div class="scroll"><table>
-<thead><tr><th></th><th>SQLite</th><th>PostgreSQL</th><th>Redis</th><th>MongoDB</th><th>RabbitMQ</th></tr></thead>
+<thead><tr><th></th><th>SQLite</th><th>PostgreSQL</th><th>MongoDB, replica set</th><th>MongoDB, single server</th><th>Redis</th><th>RabbitMQ</th></tr></thead>
 <tbody>
-<tr><td>Accepted tasks are stored in one piece</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>no</td><td>no</td></tr>
-<tr><td>A dead worker's tasks come back</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>not its job</td></tr>
-<tr><td>A schedule fires once per slot</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>not its job</td></tr>
-<tr><td>A waiting retry survives</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>best effort</td></tr>
-<tr><td>A saved step does not run again</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>not its job</td></tr>
-<tr><td>A sleep or a signal is not lost</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>best effort</td></tr>
-<tr><td>Priority first, then order of arrival</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td></tr>
+<tr><td>Accepted tasks are stored in one piece</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>no</td><td>best effort</td><td>no</td></tr>
+<tr><td>A dead worker's tasks come back</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>not its job</td></tr>
+<tr><td>A schedule fires once per slot</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>not its job</td></tr>
+<tr><td>A waiting retry survives</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>best effort</td></tr>
+<tr><td>A saved step does not run again</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>not its job</td></tr>
+<tr><td>A sleep or a signal is not lost</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>best effort</td></tr>
+<tr><td>A crash never adds a start to a rate limit</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>not its job</td></tr>
+<tr><td>Priority first, then order of arrival</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td></tr>
 </tbody></table></div>
 <h3>What it does not promise</h3>
 <p>A task can run more than once. A worker may die after it charged a card and before it saved the result. The task then runs again from the start, with the same id, and you can use that id to avoid the second charge. <a href="https://github.com/pynenc/rustvello/blob/main/docs/idempotency.md">How to make side effects safe</a> shows the patterns.</p>
@@ -121,7 +122,7 @@ depths:
 <h2>Under the hood <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
 <p>You do not need any of this to use Rustvello. It is here for the day you want to know why it holds.</p>
 <div class="ideas">
-<div><h3>One step, one transaction</h3><p>With a separate broker, a crash can fall between "task saved" and "task queued". On SQLite and PostgreSQL both live in one database, so the call, its history and its place in the queue are written together or not at all.</p></div>
+<div><h3>One step, one transaction</h3><p>With a separate broker, a crash can fall between "task saved" and "task queued". On SQLite, PostgreSQL and a MongoDB replica set both live in one database, so the call, its history and its place in the queue are written together or not at all.</p></div>
 <div><h3>Workers have a heartbeat</h3><p>Each worker says "alive" at a fixed interval. When one goes silent for too long, another worker returns its tasks to the queue. There is no special recovery server that could itself be down.</p></div>
 <div><h3>What if it was only asleep?</h3><p>A laptop closes, a virtual machine freezes, and the "dead" worker wakes up with an old result in its hands. Each run has an owner, and the database refuses a result from anybody else. <a href="https://github.com/pynenc/rustvello/blob/main/crates/rustvello/tests/stale_owner_concurrency.rs">There is a test for that</a>.</p></div>
 <div><h3>A state machine you cannot cheat</h3><p>Registered, pending, running, retry, success, failed: every move between them is declared, and any other move is an error. The history you see in the dashboard is that machine's own log.</p></div>
@@ -138,7 +139,7 @@ depths:
 <div class="ex"><p class="ex-name">Celery</p><div class="language-python highlighter-rouge"><div class="highlight">{% highlight python %}{% include examples/rustvello/celery_before.py.txt %}{% endhighlight %}</div></div></div>
 <div class="ex"><p class="ex-name">Rustvello</p><div class="language-python highlighter-rouge"><div class="highlight">{% highlight python %}{% include examples/rustvello/celery_after.py.txt %}{% endhighlight %}</div></div></div>
 </div>
-<p>These are cut short. There is <a href="https://github.com/pynenc/samples/tree/main/celery_before_after">a sample with a small shop written both ways</a>. One command sends the same order through both, then kills a worker in the middle of a payment. The <a href="https://github.com/pynenc/rustvello/blob/main/docs/migrating-from-celery.md">migration guide</a> goes through Celery feature by feature, including the ones Rustvello does not have, such as <code>eta</code>, <code>rate_limit</code> and Django support.</p>
+<p>These are cut short. There is <a href="https://github.com/pynenc/samples/tree/main/celery_before_after">a sample with a small shop written both ways</a>. One command sends the same order through both, then kills a worker in the middle of a payment. <a href="/2026-12-25-moving-a-celery-app/">Moving a Celery app</a> tells what happened, in both. The <a href="https://github.com/pynenc/rustvello/blob/main/docs/migrating-from-celery.md">migration guide</a> goes through Celery feature by feature, including the ones Rustvello does not have, such as <code>eta</code>, signals and Django support.</p>
 </div></section>
 
 <section class="band" id="rust"><div class="wrap">

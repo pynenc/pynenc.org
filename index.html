@@ -26,7 +26,7 @@ permalink: /
 <p>On SQLite and PostgreSQL an accepted task is not lost. The tests check that the hard way: they kill the process at every step of submitting, retrying and finishing a task.</p>
 <ul class="facts">
 <li>Starts with one file: no broker, no server to install</li>
-<li>Retries, schedules, limits per customer, groups and chains</li>
+<li>Retries, schedules, limits per customer, and tasks that start when others end</li>
 <li>Long jobs that wait days for an answer and hold no worker</li>
 <li>Python and Rust workers on the same queue</li>
 <li>A dashboard that shows what every worker did</li>

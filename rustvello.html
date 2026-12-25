@@ -60,14 +60,16 @@ depths:
 
 <section class="band soft" id="work"><div class="wrap">
 <h2>What a real app needs <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
-<p>Six things that come up in the first month of any app with background work. Each one is a small file that you can copy and run, shown with what it printed.</p>
+<p>Eight things that come up in the first month of any app with background work. Each one is a small file that you can copy and run, shown with what it printed.</p>
 <div class="tabs">
 <div class="tab" data-tab="Retry what fails"><div><h3>Retry what fails</h3><p>Say which errors are worth another try. The waits grow, with some randomness, and a deadline stops an attempt that hangs.</p><p>The next attempt is stored with its time, so a retry that is waiting survives a crash too.</p></div>{% include example.html file="rustvello/retry" cmd="python retry.py" %}</div>
 <div class="tab" data-tab="Run in parallel"><div><h3>Run in parallel, then wait</h3><p>Calling a task submits it, so three calls run at the same time on three workers. One line waits for all the answers, in the order of the calls.</p><p>Each price has its own retries. One that fails is asked again, and the others are not.</p></div>{% include example.html file="rustvello/fanout" cmd="python fanout.py" %}</div>
+<div class="tab" data-tab="Say what comes next"><div><h3>Say what comes next</h3><p>When the prices are there, add them up. Then send the receipt. The steps are stored in the database, so no worker waits for them, and the program that asked can stop.</p><p>The result goes to the first parameter that has no value yet. If a step fails, the ones after it do not run, and <code>result()</code> tells you which task failed.</p><p class="more"><a href="https://github.com/pynenc/rustvello/blob/main/docs/workflows.md#then-and-when_all-run-a-task-after-others">The rules for <code>then</code> and <code>when_all</code></a></p></div>{% include example.html file="rustvello/then" cmd="python then.py" %}</div>
 <div class="tab" data-tab="Limit per customer"><div><h3>One at a time, per customer</h3><p>The payment service allows one call per customer. Name the argument that matters, and Rustvello keeps those calls apart while everybody else runs in parallel.</p><p>Instead of waiting, a task over the limit can also be skipped.</p></div>{% include example.html file="rustvello/limits" cmd="python limits.py" %}</div>
 <div class="tab" data-tab="Run on a schedule"><div><h3>Run on a schedule</h3><p>Every worker knows the schedule, so there is no extra scheduler process to keep alive. Each slot fires once, whichever worker gets there first.</p><p>Triggers can also wait for an event or for another task to end.</p></div>{% include example.html file="rustvello/schedule" cmd="python schedule.py" %}</div>
 <div class="tab" data-tab="Submit once"><div><h3>Survive the double click</h3><p>The user clicks twice, or your request times out and you send it again. Give the submission a key, and the second one returns the first task.</p></div>{% include example.html file="rustvello/once" cmd="python once.py" %}</div>
 <div class="tab" data-tab="Ask why it failed"><div><h3>Ask why it failed</h3><p>Every status a task went through is stored with its time and its worker. People read it in the dashboard. Scripts, alerts and coding agents read the same thing as JSON.</p></div>{% include example.html file="rustvello/why" cmd="python why.py" %}</div>
+<div class="tab" data-tab="Test without a worker"><div><h3>Test without a worker</h3><p>One setting makes every task run at once, inside your test. No worker, no database.</p><p>Some tasks should not run in a test: they charge a card, or their code is in another language. Replace them with <code>app.mock</code>. It still checks the arguments, so a typo does not hide behind the mock.</p><p class="more"><a href="https://github.com/pynenc/rustvello/blob/main/docs/testing.md">How to test code that calls tasks</a>, also in Rust</p></div>{% include example.html file="rustvello/mocked" cmd="python mocked.py" %}</div>
 </div>
 </div></section>
 
@@ -205,7 +207,8 @@ depths:
 <div><h3>Read the manual</h3><ul>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/docs/guarantees.md">Guarantees, with the test behind each</a></li>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/docs/retries-timeouts-cancellation.md">Retries, timeouts and cancellation</a></li>
-<li><a href="https://github.com/pynenc/rustvello/blob/main/docs/workflows.md">Workflows: steps, sleeps, signals, groups</a></li>
+<li><a href="https://github.com/pynenc/rustvello/blob/main/docs/workflows.md">Workflows: steps, sleeps, signals, what runs next</a></li>
+<li><a href="https://github.com/pynenc/rustvello/blob/main/docs/testing.md">Testing code that calls tasks</a></li>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/docs/pydantic_ai.md">Pydantic AI agents</a></li>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/docs/payloads.md">Large arguments and results</a></li>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/docs/agents.md">For coding agents</a></li>

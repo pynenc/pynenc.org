@@ -23,9 +23,9 @@ permalink: /
 <div class="say">
 <h2>Kill a worker, keep the job</h2>
 <p>You call a function and a worker runs it, maybe on another machine. When that worker dies, another one notices and runs the job again<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
-<p>On SQLite and PostgreSQL an accepted task is not lost. The tests check that the hard way: they kill the process at every step of submitting, retrying and finishing a task.</p>
+<p>On SQLite, PostgreSQL and a MongoDB replica set an accepted task is not lost. The tests check that the hard way: they kill the process at every step of submitting, retrying and finishing a task.</p>
 <ul class="facts">
-<li>Starts with one file: no broker, no server to install</li>
+<li>Starts with one file, then runs on what you have: PostgreSQL, MongoDB, Redis, RabbitMQ</li>
 <li>Retries, schedules, limits per customer, and tasks that start when others end</li>
 <li>Long jobs that wait days for an answer and hold no worker</li>
 <li>Python and Rust workers on the same queue</li>

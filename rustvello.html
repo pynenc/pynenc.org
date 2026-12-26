@@ -22,7 +22,7 @@ depths:
 <div class="wrap hero hero-two">
 <div>
 <h1>Background tasks that survive a crash</h1>
-<p class="lead-text">Rustvello runs your functions in workers, writes down every step in a database, and runs again what a dead worker left behind. For Python and Rust, on one SQLite file or on PostgreSQL<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p class="lead-text">Rustvello runs your functions in workers, writes down every step in a database, and runs again what a dead worker left behind. For Python and Rust, on the database you already run: SQLite, PostgreSQL, MongoDB or Redis, with RabbitMQ for the queue next to MongoDB. More are coming<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
 <p class="install"><code>pip install rustvello</code> <code>cargo add rustvello --features sqlite</code></p>
 <p class="links"><a class="main" href="#start">Start here</a><a href="https://rustvello.readthedocs.io">Documentation</a><a href="https://github.com/pynenc/rustvello">GitHub</a></p>
 </div>
@@ -36,7 +36,7 @@ depths:
 <p>When one process is not enough, start workers next to it. They find the work in the same database:</p>
 <pre class="term solo" tabindex="0"><span class="ps">$</span> python -m rustvello.worker first:app
 <span class="ps">$</span> python -m rustvello.monitor first:app --read-only</pre>
-<p>For workers on several machines, change <code>backend="sqlite"</code> to <code>"postgres"</code>. The tasks stay as they are<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>For workers on several machines, change <code>backend="sqlite"</code> to what you already run: <code>"postgres"</code>, <code>"mongo"</code>, <code>"mongo3"</code> for old MongoDB servers from 3.6, or <code>"redis"</code>. If you have RabbitMQ, <code>broker="rabbitmq"</code> puts the queue of a MongoDB app there. The tasks stay as they are. <a href="#promise">What each one guarantees</a><img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
 </div>
 {% include example.html file="rustvello/first" cmd="python first.py" %}
 </div></section>
@@ -60,14 +60,16 @@ depths:
 
 <section class="band soft" id="work"><div class="wrap">
 <h2>What a real app needs <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
-<p>Six things that come up in the first month of any app with background work. Each one is a small file that you can copy and run, shown with what it printed.</p>
+<p>Eight things that come up in the first month of any app with background work. Each one is a small file that you can copy and run, shown with what it printed.</p>
 <div class="tabs">
 <div class="tab" data-tab="Retry what fails"><div><h3>Retry what fails</h3><p>Say which errors are worth another try. The waits grow, with some randomness, and a deadline stops an attempt that hangs.</p><p>The next attempt is stored with its time, so a retry that is waiting survives a crash too.</p></div>{% include example.html file="rustvello/retry" cmd="python retry.py" %}</div>
 <div class="tab" data-tab="Run in parallel"><div><h3>Run in parallel, then wait</h3><p>Calling a task submits it, so three calls run at the same time on three workers. One line waits for all the answers, in the order of the calls.</p><p>Each price has its own retries. One that fails is asked again, and the others are not.</p></div>{% include example.html file="rustvello/fanout" cmd="python fanout.py" %}</div>
+<div class="tab" data-tab="Say what comes next"><div><h3>Say what comes next</h3><p>When the prices are there, add them up. Then send the receipt. The steps are stored in the database, so no worker waits for them, and the program that asked can stop.</p><p>The result goes to the first parameter that has no value yet. If a step fails, the ones after it do not run, and <code>result()</code> tells you which task failed.</p><p class="more"><a href="https://github.com/pynenc/rustvello/blob/main/docs/workflows.md#then-and-when_all-run-a-task-after-others">The rules for <code>then</code> and <code>when_all</code></a></p></div>{% include example.html file="rustvello/then" cmd="python then.py" %}</div>
 <div class="tab" data-tab="Limit per customer"><div><h3>One at a time, per customer</h3><p>The payment service allows one call per customer. Name the argument that matters, and Rustvello keeps those calls apart while everybody else runs in parallel.</p><p>Instead of waiting, a task over the limit can also be skipped.</p></div>{% include example.html file="rustvello/limits" cmd="python limits.py" %}</div>
 <div class="tab" data-tab="Run on a schedule"><div><h3>Run on a schedule</h3><p>Every worker knows the schedule, so there is no extra scheduler process to keep alive. Each slot fires once, whichever worker gets there first.</p><p>Triggers can also wait for an event or for another task to end.</p></div>{% include example.html file="rustvello/schedule" cmd="python schedule.py" %}</div>
 <div class="tab" data-tab="Submit once"><div><h3>Survive the double click</h3><p>The user clicks twice, or your request times out and you send it again. Give the submission a key, and the second one returns the first task.</p></div>{% include example.html file="rustvello/once" cmd="python once.py" %}</div>
 <div class="tab" data-tab="Ask why it failed"><div><h3>Ask why it failed</h3><p>Every status a task went through is stored with its time and its worker. People read it in the dashboard. Scripts, alerts and coding agents read the same thing as JSON.</p></div>{% include example.html file="rustvello/why" cmd="python why.py" %}</div>
+<div class="tab" data-tab="Test without a worker"><div><h3>Test without a worker</h3><p>One setting makes every task run at once, inside your test. No worker, no database.</p><p>Some tasks should not run in a test: they charge a card, or their code is in another language. Replace them with <code>app.mock</code>. It still checks the arguments, so a typo does not hide behind the mock.</p><p class="more"><a href="https://github.com/pynenc/rustvello/blob/main/docs/testing.md">How to test code that calls tasks</a>, also in Rust</p></div>{% include example.html file="rustvello/mocked" cmd="python mocked.py" %}</div>
 </div>
 </div></section>
 
@@ -114,6 +116,7 @@ depths:
 <tr><td>A crash never adds a start to a rate limit</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>best effort</td><td>best effort</td><td>not its job</td></tr>
 <tr><td>Priority first, then order of arrival</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td><td>guaranteed</td></tr>
 </tbody></table></div>
+<p>With <code>"mongo3"</code>, or with RabbitMQ for the queue, a MongoDB app has the promises of the single server.</p>
 <h3>What it does not promise</h3>
 <p>A task can run more than once. A worker may die after it charged a card and before it saved the result. The task then runs again from the start, with the same id, and you can use that id to avoid the second charge. <a href="https://github.com/pynenc/rustvello/blob/main/docs/idempotency.md">How to make side effects safe</a> shows the patterns.</p>
 </div></section>
@@ -168,7 +171,7 @@ depths:
 <div class="two even">
 <div><h3>Yes, if you want</h3><ul class="facts">
 <li>background work that is still there after a crash</li>
-<li>one database to run, and no broker</li>
+<li>to use the database you already run, without adding a broker</li>
 <li>a few long jobs among the short ones: a 14-day trial, an approval, an AI agent</li>
 <li>Python, Rust, or both on one queue</li>
 <li>to see afterwards what each worker did</li>
@@ -205,7 +208,8 @@ depths:
 <div><h3>Read the manual</h3><ul>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/docs/guarantees.md">Guarantees, with the test behind each</a></li>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/docs/retries-timeouts-cancellation.md">Retries, timeouts and cancellation</a></li>
-<li><a href="https://github.com/pynenc/rustvello/blob/main/docs/workflows.md">Workflows: steps, sleeps, signals, groups</a></li>
+<li><a href="https://github.com/pynenc/rustvello/blob/main/docs/workflows.md">Workflows: steps, sleeps, signals, what runs next</a></li>
+<li><a href="https://github.com/pynenc/rustvello/blob/main/docs/testing.md">Testing code that calls tasks</a></li>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/docs/pydantic_ai.md">Pydantic AI agents</a></li>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/docs/payloads.md">Large arguments and results</a></li>
 <li><a href="https://github.com/pynenc/rustvello/blob/main/docs/agents.md">For coding agents</a></li>

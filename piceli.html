@@ -20,11 +20,12 @@ depths:
   - [deeper, Go deeper]
 ---
 <div class="wrap hero">
-<p class="mark"><img src="/assets/img/family/piceli-mark.webp" width="44" height="44" alt="">Piceli</p>
+<p class="mark"><img src="/assets/img/family/piceli.svg" width="60" height="60" alt="">Piceli</p>
 <h1>Deploys that change only what you approved</h1>
 <p class="lead-text">You press the button, and more happens than you meant. Piceli compares your files with the live Kubernetes cluster, lists every field that would change, and runs that list and nothing else.</p>
 <div class="cta"><a class="button" href="#start">Start here</a>{% include install.html cmd="pip install piceli" %}</div>
 <p class="links"><a href="https://docs.pynenc.org/projects/piceli/en/latest/">Documentation</a><a href="https://github.com/pynenc/piceli">GitHub</a></p>
+{% include shot.html src="/assets/img/piceli/overview.webp" w="1440" h="662" sizes="640,1096" show="(min-width: 1160px) 1096px, calc(100vw - 40px)" eager=true alt="Piceli web interface, overview: four environments with their state, and a drawing that joins two source repositories to three components and to the environment they run in" cap="The web interface, with demo data. Four environments, one of them waits for approval. Below them, which commit of which repository runs where." %}
 </div>
 
 <section class="band soft" id="start"><div class="wrap two">

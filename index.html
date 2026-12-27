@@ -8,10 +8,10 @@ permalink: /
 young: true
 ---
 <section class="wrap hero" id="rustvello">
-<p class="mark"><img src="/assets/img/family/rustvello-mark.webp" width="44" height="44" alt="">Rustvello</p>
+<p class="mark"><img src="/assets/img/family/rustvello.svg" width="60" height="60" alt="">Rustvello</p>
 <h1>Distributed tasks and workflows for Python and Rust</h1>
 <p class="lead-text">Everything between calling a function and trusting that it ran, on many machines, with the database you already have.</p>
-<div class="cta"><a class="button" href="/rustvello/#start">Get started</a>{% include install.html cmd="pip install rustvello" %}</div>
+<div class="cta"><a class="button" href="/rustvello/#start">Get started</a>{% include install.html cmd="pip install rustvello" or2="cargo add rustvello" %}</div>
 {% include timeline.html %}
 <h2 class="hush">What it takes care of</h2>
 <div class="points">
@@ -27,10 +27,13 @@ young: true
 
 <section class="band soft" id="more"><div class="wrap">
 <h2>More open source from the same place</h2>
-<div class="points siblings">
-<article id="piceli"><img src="/assets/img/family/piceli-mark.webp" width="44" height="44" alt="" loading="lazy"><div><h3>Piceli</h3><p>Kubernetes deployments written in Python, with the exact plan to approve before anything changes.</p><p class="more"><a href="/piceli/">Piceli</a></p></div></article>
-<article id="pynenc"><img src="/assets/img/family/pynenc-mark.webp" width="44" height="41" alt="" loading="lazy"><div><h3>Pynenc</h3><p>Task orchestration in pure Python, where Rustvello comes from. New projects start with Rustvello.</p><p class="more"><a href="/pynenc/">Pynenc</a></p></div></article>
-<article id="cistell"><img src="/assets/img/family/cistell-mark.webp" width="44" height="44" alt="" loading="lazy"><div><h3>Cistell</h3><p>Typed settings from code, files and the environment. Pynenc uses it.</p><p class="more"><a href="/cistell/">Cistell</a></p></div></article>
+<div class="siblings split even">
+<article id="piceli"><img src="/assets/img/family/piceli.svg" width="60" height="60" alt="" loading="lazy"><div><h3>Piceli</h3><p>Kubernetes deployments written in Python, with the exact plan to approve before anything changes. In the terminal, or in its web interface.</p><p class="more"><a href="/piceli/">Piceli</a></p></div></article>
+{% include shot.html src="/assets/img/piceli/plan.webp" inline="/assets/img/piceli/plan-part.webp" w="852" h="586" sizes="520,852" show="(min-width: 1160px) 520px, (min-width: 900px) 45vw, calc(100vw - 40px)" alt="Piceli web interface, review of a deploy: the six stages of the plan, the hash of the plan, and the button Approve and deploy" %}
+</div>
+<div class="siblings split even">
+<article id="pynenc"><img src="/assets/img/family/pynenc.svg" width="60" height="60" alt="" loading="lazy"><div><h3>Pynenc</h3><p>Task orchestration in pure Python, where Rustvello comes from. New projects start with Rustvello.</p><p class="more"><a href="/pynenc/">Pynenc</a></p></div></article>
+<article id="cistell"><img src="/assets/img/family/cistell.svg" width="60" height="60" alt="" loading="lazy"><div><h3>Cistell</h3><p>Typed settings from code, files and the environment. Pynenc uses it.</p><p class="more"><a href="/cistell/">Cistell</a></p></div></article>
 </div>
 </div></section>
 

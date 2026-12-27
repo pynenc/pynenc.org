@@ -42,6 +42,7 @@ _includes/nav.html, footer.html   # Header and footer of every page
 _data/projects.yml           # The four projects, with their docs and repositories, for the header
 assets/css/site.css          # The one stylesheet. Fonts and colours are at the top
 assets/fonts/                # Inter, Bricolage Grotesque and Geist Mono, with their licences (OFL)
+assets/img/family/           # The logos, one SVG each, on a transparent background
 assets/js/site.js            # Every page: copy buttons, pictures that open large
 assets/js/landing.js         # Tabs, the side menu and the three demos of the project pages
 _includes/shot.html          # A capture: sizes, caption, opens large
@@ -66,6 +67,8 @@ Gemfile              # Ruby dependencies (github-pages gem)
 - **Demo data** — `uv run --script scripts/cistell_sources.py` and `uv run --script scripts/record_piceli.py` record it again
 - **Site settings** (title, social links) — edit [`_config.yml`](_config.yml)
 - **Fonts and colours** — the top of [`assets/css/site.css`](assets/css/site.css)
+- **Logos** — `assets/img/family/`. All are built from the same mushroom; keep its shapes and colours the same in each. `pynenc-small.svg` has fewer lines, for 24 px and less
+- **Rust examples** — `*.rs.txt` files are not run by the script: compile them by hand before a change goes out
 - **Captures** — put the large one in `assets/img/`, with smaller copies named `name-640.webp`, and show it with `_includes/shot.html`
 - **About page** — edit [`about.markdown`](about.markdown)
 - **Blog posts** — add `_posts/YYYY-MM-DD-your-title.markdown`

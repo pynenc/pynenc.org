@@ -1,0 +1,29 @@
+use rustvello::prelude::*;
+use std::time::Duration;
+
+#[rustvello::task(max_retries = 3)]
+fn ship_order(order_id: String) -> String {
+    format!("{order_id} shipped")
+}
+
+#[tokio::main]
+async fn main() -> RustvelloResult<()> {
+    let app = Rustvello::builder()
+        .app_id("shop")
+        .sqlite("./tasks.db", "shop")
+        .auto_discover_tasks()
+        .build()
+        .await?;
+
+    if std::env::args().any(|arg| arg == "worker") {
+        return app.into_runner().run().await;
+    }
+
+    let params = ShipOrderParams {
+        order_id: "order-1".into(),
+    };
+    let order = app.call(&ShipOrderTask::new(), params).await?;
+    let result = order.wait(Duration::from_millis(50)).await?;
+    println!("{result}");
+    Ok(())
+}

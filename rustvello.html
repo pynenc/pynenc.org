@@ -9,9 +9,10 @@ permalink: /rustvello/
 young: true
 ---
 <div class="wrap hero">
+<p class="mark"><img src="/assets/img/family/rustvello.svg" width="60" height="60" alt="">Rustvello</p>
 <h1>The hard parts of distributed tasks, already done</h1>
 <p class="lead-text">Rustvello runs your Python and Rust functions on many machines and takes care of what goes wrong there: dead workers, double requests, retries, limits, schedules and work that waits for days. The queue, the state and the results stay in the database you already run.</p>
-<div class="cta"><a class="button" href="#start">Get started</a>{% include install.html cmd="pip install rustvello" %}</div>
+<div class="cta"><a class="button" href="#start">Get started</a>{% include install.html cmd="pip install rustvello" or2="cargo add rustvello" %}</div>
 {% include timeline.html %}
 </div>
 
@@ -108,11 +109,22 @@ young: true
 
 <section class="band soft" id="start"><div class="wrap">
 <h2>Start with one file</h2>
-<div class="split">
-<div>
 <p>No broker and no server for the first try. Later, change the line with the database and start as many workers as you need.</p>
+<div class="split even start">
+<div>
+<h3>Python</h3>
+{% include example.html file="rustvello/shop" call=true cmd="python call.py" %}
+<p>The worker, in another terminal:</p>
 {% highlight bash %}python -m rustvello.worker shop:app --workers 8{% endhighlight %}
 </div>
-{% include example.html file="rustvello/shop" call=true cmd="python call.py" %}
+<div>
+<h3>Rust</h3>
+{% include example.html file="rustvello/shop" lang="rust" ext="rs.txt" name="src/main.rs" %}
+<p>The crates, the worker, and the call in another terminal:</p>
+{% highlight bash %}cargo add rustvello --features sqlite
+cargo add tokio --features macros,rt-multi-thread
+cargo run -- worker
+cargo run{% endhighlight %}
+</div>
 </div>
 </div></section>

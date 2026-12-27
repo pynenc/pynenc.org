@@ -1,0 +1,14 @@
+{%- comment -%} Docs and GitHub follow the project of the page. Pages without a project get the docs of Rustvello and the organization. {%- endcomment -%}
+{%- assign here = site.data.projects | where: "id", page.project | first -%}
+{%- assign docs = here | default: site.data.projects[0] -%}
+<header class="site-head">
+<a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/family/pynenc-mark.webp' | relative_url }}" width="26" height="24" alt="">pynenc.org</a>
+<nav class="projects" aria-label="Projects">
+{% for p in site.data.projects %}<a href="/{{ p.id }}/"{% if p.id == page.project %} aria-current="page"{% endif %}>{{ p.name }}</a>
+{% endfor %}</nav>
+<nav aria-label="Site">
+<a href="{{ docs.docs }}" title="{{ docs.name }} documentation">Docs</a>
+<a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a>
+<a href="{{ here.github | default: 'https://github.com/pynenc' }}"{% if here %} title="{{ here.name }} on GitHub"{% endif %}>GitHub</a>
+</nav>
+</header>

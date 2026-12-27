@@ -1,0 +1,12 @@
+@app.workflow
+def nightly_training(day: str) -> str:
+    root = workflow_root()
+    report = root.step("open report", open_report)
+    shards = [root.submit_step(f"shard {n}", prepare_shard, n)
+              for n in range(8)]
+    rows = sum(s.result() for s in shards)
+    folds = [root.submit_step(f"fold {n}", train_fold, n)
+             for n in range(5)]
+    best = max(f.result()["score"] for f in folds)
+    ok = root.wait_signal("approval", timeout=timedelta(days=2))
+    return f"{report}: {rows} rows, {best}, approved by {ok['by']}"

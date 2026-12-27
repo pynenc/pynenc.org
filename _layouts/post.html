@@ -1,0 +1,23 @@
+---
+layout: base
+---
+{%- assign minutes = content | strip_html | number_of_words | divided_by: 220.0 | round | at_least: 1 -%}
+<main id="content" class="wrap reading">
+<article class="blog-post">
+<header class="reading-head">
+<h1>{{ page.title | strip_html }}</h1>
+{% if page.subtitle %}<p class="lead-text">{{ page.subtitle | strip_html }}</p>{% endif %}
+<p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.date_format }}</time><span>{{ page.author | default: site.author }}</span><span>{{ minutes }} min read</span><button type="button" data-copy="{{ page.url | absolute_url }}" hidden>Copy link</button></p>
+</header>
+<div class="prose">
+{{ content }}
+</div>
+</article>
+{% if page.tags.size > 0 %}
+<p class="post-tags"><span>Tags:</span>{% for tag in page.tags %} <a href="{{ '/tags/' | relative_url }}#{{ tag }}">{{ tag }}</a>{% endfor %}</p>
+{% endif %}
+<nav class="post-nav" aria-label="Other posts">
+{% if page.previous.url %}<a rel="prev" href="{{ page.previous.url | relative_url }}"><span>Previous post</span>{{ page.previous.title | strip_html }}</a>{% endif %}
+{% if page.next.url %}<a rel="next" href="{{ page.next.url | relative_url }}"><span>Next post</span>{{ page.next.title | strip_html }}</a>{% endif %}
+</nav>
+</main>

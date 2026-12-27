@@ -3,10 +3,11 @@
 {%- assign ext = include.ext | default: "py" -%}
 {%- capture path -%}examples/{{ include.file }}.{{ ext }}{%- endcapture -%}
 {%- capture src -%}{% include {{ path }} %}{%- endcapture -%}
+{%- assign src = src | rstrip -%}
 <div class="ex">
 <p class="ex-name">{{ include.name | default: include.file | split: "/" | last }}{% unless include.name %}.{{ ext }}{% endunless %}</p>
 <div class="language-{{ lang }} highlighter-rouge{% if include.tall %} tall{% endif %}"><div class="highlight">{% if lang == "rust" %}{% highlight rust %}{{ src }}{% endhighlight %}{% else %}{% highlight python %}{{ src }}{% endhighlight %}{% endif %}</div></div>
-{% if include.call %}{%- capture callpath -%}examples/{{ include.file }}.call.py{%- endcapture -%}{%- capture callsrc -%}{% include {{ callpath }} %}{%- endcapture -%}
+{% if include.call %}{%- capture callpath -%}examples/{{ include.file }}.call.py{%- endcapture -%}{%- capture callsrc -%}{% include {{ callpath }} %}{%- endcapture -%}{%- assign callsrc = callsrc | rstrip -%}
 <p class="ex-name ex-next">call.py</p>
 <div class="language-python highlighter-rouge"><div class="highlight">{% highlight python %}{{ callsrc }}{% endhighlight %}</div></div>
 {% endif %}{% if include.cmd %}{%- capture outpath -%}examples/{{ include.file }}.out{%- endcapture -%}{%- capture out -%}{% include {{ outpath }} %}{%- endcapture -%}

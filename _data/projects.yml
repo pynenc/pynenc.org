@@ -1,0 +1,17 @@
+# The four projects, for the header and the marks of the pages.
+- id: rustvello
+  name: Rustvello
+  docs: https://rustvello.readthedocs.io/en/latest/
+  github: https://github.com/pynenc/rustvello
+- id: pynenc
+  name: Pynenc
+  docs: https://docs.pynenc.org
+  github: https://github.com/pynenc/pynenc
+- id: piceli
+  name: Piceli
+  docs: https://docs.pynenc.org/projects/piceli/en/latest/
+  github: https://github.com/pynenc/piceli
+- id: cistell
+  name: Cistell
+  docs: https://docs.pynenc.org/projects/cistell/en/latest/
+  github: https://github.com/pynenc/cistell

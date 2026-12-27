@@ -18,14 +18,12 @@ depths:
   - [backends, Where it runs]
   - [deeper, Go deeper]
 ---
-<div class="wrap hero hero-two">
-<div>
+<div class="wrap hero">
+<p class="mark"><img src="/assets/img/family/pynenc-mark.webp" width="44" height="41" alt="">Pynenc</p>
 <h1>Tasks that wait for each other without blocking</h1>
-<p class="lead-text">Real work has order: this before that, one per account, never two at once. Pynenc runs Python functions on many machines and takes care of the order, so your code still reads like plain Python<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
-<p class="install"><code>pip install pynenc</code></p>
-<p class="links"><a class="main" href="#start">Start here</a><a href="https://docs.pynenc.org">Documentation</a><a href="https://github.com/pynenc/pynenc">GitHub</a></p>
-</div>
-<div class="logo-tile p-pynenc"><img src="/assets/img/family/pynenc.webp" width="520" height="484" alt="Pynenc logo: an orange mushroom"></div>
+<p class="lead-text">Real work has order: this before that, one per account, never two at once. Pynenc runs Python functions on many machines and takes care of the order, so your code still reads like plain Python.</p>
+<div class="cta"><a class="button" href="#start">Start here</a>{% include install.html cmd="pip install pynenc" %}</div>
+<p class="links"><a href="https://docs.pynenc.org">Documentation</a><a href="https://github.com/pynenc/pynenc">GitHub</a></p>
 </div>
 
 <section class="band soft" id="start"><div class="wrap two">
@@ -34,16 +32,16 @@ depths:
 <p>Put a decorator on a function and it becomes a task. Calling it does not run it: it asks a runner to run it, and <code>.result</code> waits for the answer.</p>
 <p>Start the runner in one terminal:</p>
 <pre class="term solo" tabindex="0"><span class="ps">$</span> pynenc --app tasks.app runner start</pre>
-<p>Call the task from another. Both find each other through one SQLite file, so there is no server to install yet<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>Call the task from another. Both find each other through one SQLite file, so there is no server to install yet.</p>
 </div>
 {% include example.html file="pynenc/tasks" call=true cmd="python call.py" %}
 </div></section>
 
 <section class="band" id="waiting"><div class="wrap">
-<h2>Tasks that wait <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<h2>Tasks that wait</h2>
 <p>Dish 1 needs dish 2, which needs dish 3. If each of them keeps its worker while it waits, a long enough chain fills every worker and the kitchen stops. Try both ways:</p>
 {% include demos/wait.html %}
-<div class="two" style="margin-top:3rem">
+<div class="two gap">
 <div class="say">
 <h3>Now the real one</h3>
 <p>Eight tasks, each waiting for the next, on a runner that may use two threads. The code has no trick in it: it calls a task and asks for the result.</p>
@@ -55,7 +53,7 @@ depths:
 </div></section>
 
 <section class="band soft" id="limits"><div class="wrap">
-<h2>One at a time, where it matters <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<h2>One at a time, where it matters</h2>
 <div class="two">
 <div class="say">
 <p>A bank that allows one call per account does not care how many workers you have. Name the argument that must not overlap. Calls for the same account line up, and the other accounts keep running.</p>
@@ -79,7 +77,7 @@ depths:
 {% include example.html file="pynenc/chain" call=true cmd="python call.py" %}
 <div class="say">
 <h2>Tasks that react</h2>
-<p>Some work starts because something else happened: the clock, an event, a task that ended well, a task that failed. With Pynenc the task that reacts says so itself, and nobody has to call it<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>Some work starts because something else happened: the clock, an event, a task that ended well, a task that failed. With Pynenc the task that reacts says so itself, and nobody has to call it.</p>
 <p>Here only breaking news sends a push message. <code>enrich</code> knows nothing about it.</p>
 <p>Conditions combine with AND and OR. Runners look for them every few minutes unless you set a shorter interval.</p>
 <p class="more"><a href="/2026-06-06-declarative-event-driven-tasks-in-python/">Seven patterns, from cron to repairing a failure</a></p>
@@ -87,7 +85,7 @@ depths:
 </div></section>
 
 <section class="band soft" id="workflow"><div class="wrap">
-<h2>Workflows that do not charge twice <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<h2>Workflows that do not charge twice</h2>
 <div class="two">
 <div class="say">
 <p>An order is paid, then shipped. Shipping fails, so the workflow is tried again. Its body runs from the start, but the payment already happened: Pynenc hands back the stored result and does not run that task again.</p>
@@ -103,14 +101,14 @@ depths:
 {% include example.html file="pynenc/direct" call=true cmd="python call.py" %}
 <div class="say">
 <h2>Spread a function you already have</h2>
-<p>You have a slow function that takes a list, and forty places that call it. Tell Pynenc how to split the list and how to join the answers. The callers keep passing a list and getting a list<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>You have a slow function that takes a list, and forty places that call it. Tell Pynenc how to split the list and how to join the answers. The callers keep passing a list and getting a list.</p>
 <p>In tests, one setting runs everything in the same process, without a runner.</p>
 <p class="more"><a href="/2026-04-24-distribute-python-app-without-rewriting-it/">How to do it one function at a time</a></p>
 </div>
 </div></section>
 
-<section class="band soil" id="watch"><div class="wrap">
-<h2>See every call <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<section class="band soft" id="watch"><div class="wrap">
+<h2>See every call</h2>
 <p>Pynmon, the monitor, comes with Pynenc. Start it with <code>pynenc monitor</code> and ask it the questions you would ask at three in the morning.</p>
 <div class="gallery">
 {% include shot.html tall=true src="/assets/img/pynenc/timeline.webp" w="1700" h="1556" alt="Pynmon timeline: every runner with its workers, and a bar for each call that shows when it waited, ran and finished" cap="Who ran what, and when? One lane per worker, one bar per call." %}
@@ -123,14 +121,14 @@ depths:
 </div></section>
 
 <section class="band" id="crash"><div class="wrap">
-<h2>When a worker dies <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<h2>When a worker dies</h2>
 <p>Every call moves through a fixed set of states, and each move is written down with its time and its owner. Runners send a heartbeat. When one goes silent, the others take its calls and queue them again. By default that takes ten minutes, and you can set it to seconds.</p>
 {% include shot.html src="/assets/img/shared/invocation-state-machine-2026-05-09.svg" w="1180" h="620" alt="All the states of a call and the moves between them: orange states belong to a runner, blue ones recover the calls of a dead runner, green ones are free to take, grey ones are final" cap="Every state a call can be in. Orange belongs to a runner, blue recovers what a dead runner held, green is free to take, grey is final. The drawing is generated from the code." %}
 <p class="more"><a href="/2026-05-09-why-pynenc-uses-an-invocation-state-machine/">Why it is built like this</a> &nbsp; <a href="/2026-04-19-worker-crash-recovery-with-pynenc/">Kill a worker and watch the recovery</a></p>
 </div></section>
 
 <section class="band soft" id="backends"><div class="wrap">
-<h2>Where it runs <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<h2>Where it runs</h2>
 <p>Memory and SQLite are built in. For several machines, install a plugin and change the line that builds the app. The tasks do not change.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Install</th><th>Build the app with</th><th>What it takes over</th></tr></thead>
@@ -144,8 +142,8 @@ depths:
 <p>They solve neighbouring problems. Take <a href="/rustvello/">Rustvello</a> if a lost task is your worst case: on SQLite, PostgreSQL and a MongoDB replica set its tests kill the process at every step. Take it too if part of your code is Rust. Take Pynenc if you already run Redis or MongoDB, if you want everything in Python, or if your tasks call each other a lot.</p>
 </div></section>
 
-<section class="band soil" id="deeper"><div class="wrap">
-<h2>Go deeper <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<section class="band soft" id="deeper"><div class="wrap">
+<h2>Go deeper</h2>
 <div class="deeper">
 <div><h3>Projects to run</h3><ul>
 <li><a href="https://github.com/pynenc/samples/tree/main/basic_local_threaded_example">The smallest one</a></li>

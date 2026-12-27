@@ -120,7 +120,7 @@ young: true
 <div>
 <h3>Rust</h3>
 {% include example.html file="rustvello/shop" lang="rust" ext="rs.txt" name="src/main.rs" %}
-<p>The crates, the worker, and the call in another terminal:</p>
+<p>With Rust 1.99 or later. The crates, the worker, and the call in another terminal:</p>
 {% highlight bash %}cargo add rustvello --features sqlite
 cargo add tokio --features macros,rt-multi-thread
 cargo run -- worker

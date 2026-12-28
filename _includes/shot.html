@@ -1,5 +1,7 @@
-{%- comment -%} A screenshot or clip that opens large. src, alt, w, h, cap, tall {%- endcomment -%}
+{%- comment -%} A screenshot or clip that opens large. src, alt, w, h, cap, tall (crop to the top), sizes (comma list of widths next to src: name-640.webp), show (sizes attribute), inline (another picture for the page, when src is only the large one: it exists as first-480.webp and so on), eager (top of the page) {%- endcomment -%}
+{%- assign small = include.inline | default: include.src -%}
+{%- assign stem = small | replace: ".webp", "" -%}
 <figure class="shot{% if include.tall %} shot-tall{% endif %}">
-<div class="shot-frame"><img class="lightbox-target" loading="lazy" src="{{ include.src }}" width="{{ include.w }}" height="{{ include.h }}" alt="{{ include.alt }}"></div>
+<a class="zoom" href="{{ include.src }}"><img src="{% if include.inline %}{{ stem }}-{{ include.sizes | split: ',' | last }}.webp{% else %}{{ small }}{% endif %}"{% if include.sizes %} srcset="{% assign widths = include.sizes | split: ',' %}{% for w in widths %}{{ stem }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{% unless include.inline %}, {{ include.src }} {{ include.w }}w{% endunless %}" sizes="{{ include.show }}"{% endif %} width="{{ include.w }}" height="{{ include.h }}"{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} alt="{{ include.alt }}"></a>
 {% if include.cap %}<figcaption>{{ include.cap }}</figcaption>{% endif %}
 </figure>

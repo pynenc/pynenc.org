@@ -1,0 +1,2 @@
+{%- comment -%} One box with a copy button for each command. cmd, or2 (a second command, for another language) {%- endcomment -%}
+<div class="install"><p><code>{{ include.cmd }}</code><button type="button" data-copy="{{ include.cmd }}" hidden>Copy<span class="hush"> {{ include.cmd }}</span></button></p>{% if include.or2 %}<p><code>{{ include.or2 }}</code><button type="button" data-copy="{{ include.or2 }}" hidden>Copy<span class="hush"> {{ include.or2 }}</span></button></p>{% endif %}</div>

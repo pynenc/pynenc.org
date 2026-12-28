@@ -1,4 +1,4 @@
-/* pynenc.org: tabs, the growing root, and the four small demos of the landing pages.
+/* pynenc.org: tabs, the side menu and the three small demos of the project pages.
    Everything here is an extra: with scripts off, the pages still show all their content. */
 (function () {
   "use strict";
@@ -34,7 +34,7 @@
     box.insertBefore(list, box.firstChild); show(0);
   });
 
-  /* ── the root that grows as you read ── */
+  /* ── the menu at the side marks where you are ── */
   $(".rail").forEach(function (rail) {
     var links = $("a", rail), targets = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }), queued = false;
     function draw() {
@@ -42,82 +42,9 @@
       var mid = window.innerHeight * 0.4, now = 0;
       targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= mid) now = i; });
       links.forEach(function (a, i) { if (i === now) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-      var li = links[now].parentNode, y = li.offsetTop + li.offsetHeight / 2;
-      rail.style.setProperty("--at", y + "px");
-      rail.style.setProperty("--grown", (y / rail.offsetHeight * 100) + "%");
-      var r = rail.getBoundingClientRect(), under = document.elementsFromPoint(r.left + 4, r.top + r.height / 2).some(function (e) { return e.classList && e.classList.contains("soil"); });
-      rail.classList.toggle("on-soil", under);
     }
     window.addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
     window.addEventListener("resize", draw); draw();
-  });
-
-  /* ── Rustvello: kill a worker ── an illustration, with the timings of the crash demo ── */
-  $("[data-demo=kill]").forEach(function (box) {
-    var W = 11, SILENT = 3, now = 0, last = 0, on = false, touched = false, seq = 0, queue = [], bars = [], n = { a: 0, d: 0 }, nextIn = 0.2;
-    var NS = "http://www.w3.org/2000/svg";
-    var lanes = $(".lane", box).map(function (el, i) {
-      var l = { el: el, name: "worker-" + (i + 1), svg: el.querySelector("svg"), btn: el.querySelector("button"), alive: true, bar: null, diedAt: 0 };
-      l.btn.onclick = function () { touched = true; if (l.alive) kill(l); else revive(l); };
-      return l;
-    });
-    var say = box.querySelector(".say-now"), out = { a: box.querySelector("[data-n=a]"), d: box.querySelector("[data-n=d]"), l: box.querySelector("[data-n=l]") };
-    function tell(t) { say.textContent = t; }
-    function kill(l) {
-      l.alive = false; l.diedAt = now; l.el.classList.add("dead"); l.btn.textContent = "Start again";
-      if (l.bar) { l.bar.end = now; l.bar.state = "lost"; tell(l.name + " died in the middle of order-" + l.bar.id + ". Nobody has noticed yet."); }
-      else tell(l.name + " died between two orders.");
-    }
-    function revive(l) {
-      if (l.bar) giveBack(l);
-      l.alive = true; l.el.classList.remove("dead"); l.btn.textContent = "Kill it"; tell(l.name + " is back and takes the next order.");
-    }
-    function giveBack(l) {
-      queue.unshift({ id: l.bar.id, again: true });
-      tell(l.name + " has been silent for " + SILENT + " seconds. order-" + l.bar.id + " goes back to the queue."); l.bar = null;
-    }
-    function step(dt) {
-      now += dt; nextIn -= dt;
-      if (nextIn <= 0 && queue.length < 9) { queue.push({ id: ++seq }); n.a++; nextIn = 0.55 + Math.random() * 0.35; }
-      lanes.forEach(function (l) {
-        if (!l.alive) { if (l.bar && now - l.diedAt > SILENT) giveBack(l); return; }
-        if (l.bar && now >= l.bar.until) {
-          l.bar.state = "ok"; l.bar.end = l.bar.until; n.d++;
-          if (l.bar.again) tell("order-" + l.bar.id + " is done. " + l.name + " ran it again from the start.");
-          l.bar = null;
-        }
-        if (!l.bar && queue.length) {
-          var q = queue.shift(); l.bar = { id: q.id, again: q.again, start: now + 0.06, until: now + 1.1 + Math.random() * 1.3, lane: l, state: "run" }; bars.push(l.bar);
-          if (q.again) tell(l.name + " picks up order-" + q.id + " and runs it again.");
-        }
-      });
-      bars = bars.filter(function (b) { return !b.end || b.end > now - W; });
-    }
-    function paint() {
-      lanes.forEach(function (l) {
-        while (l.svg.lastChild) l.svg.removeChild(l.svg.lastChild);
-        var w = l.svg.clientWidth || 300, x = function (t) { return (t - (now - W + 0.4)) / W * w; };
-        bars.filter(function (b) { return b.lane === l; }).forEach(function (b) {
-          var a = x(b.start), z = x(b.end || now), r = document.createElementNS(NS, "rect"), c = { run: "#2f7fd1", ok: b.again ? "#e0764f" : "#3a9150", lost: "#5a2318" }[b.state];
-          r.setAttribute("x", a); r.setAttribute("y", 9); r.setAttribute("width", Math.max(2, z - a)); r.setAttribute("height", 28); r.setAttribute("rx", 4); r.setAttribute("fill", b.again && b.state === "run" ? "#e0764f" : c);
-          if (b.state === "lost") { r.setAttribute("stroke", "#ff7b5a"); r.setAttribute("stroke-dasharray", "4 3"); }
-          l.svg.appendChild(r);
-          if (z - a > 26) { var t = document.createElementNS(NS, "text"); t.setAttribute("x", a + 6); t.setAttribute("y", 28); t.setAttribute("fill", "#fff"); t.setAttribute("font-size", 12); t.setAttribute("font-family", "ui-monospace,Menlo,monospace"); t.textContent = b.id; l.svg.appendChild(t); }
-        });
-      });
-      out.a.textContent = n.a; out.d.textContent = n.d; out.l.textContent = 0;
-    }
-    function frame(ts) {
-      if (!on) return;
-      var dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; step(dt); paint();
-      if (!touched && now > 13.5 && lanes[1].alive && lanes[1].bar) { touched = true; kill(lanes[1]); setTimeout(function () { if (!lanes[1].alive && on) revive(lanes[1]); }, 9000); }
-      requestAnimationFrame(frame);
-    }
-    for (var i = 0; i < 240; i++) step(0.05); /* a past to show, also without motion */
-    paint(); tell("Three workers share the orders of a shop. Kill one while it is busy.");
-    if (calm) {
-      lanes.forEach(function (l) { var f = l.btn.onclick; l.btn.onclick = function () { f(); if (!l.alive) { for (var k = 0; k < 130; k++) step(0.05); } paint(); }; });
-    } else whenSeen(box, function (v) { if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(frame); } else if (!v) on = false; });
   });
 
   /* ── Pynenc: waiting without blocking ── an illustration of five dishes and two slots ── */

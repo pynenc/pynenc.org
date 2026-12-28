@@ -1,0 +1,12 @@
+---
+layout: base
+---
+<main id="content" class="wrap reading">
+<header class="reading-head">
+<h1>{{ page.title | strip_html }}</h1>
+{% if page.subtitle %}<p class="lead-text">{{ page.subtitle | strip_html }}</p>{% endif %}
+</header>
+<div class="prose">
+{{ content }}
+</div>
+</main>

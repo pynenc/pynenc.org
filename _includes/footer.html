@@ -1,0 +1,14 @@
+<footer class="site-foot"><div class="wrap">
+{% if page.young %}<p>MIT license. Rustvello is young: the API can still change between versions, and each change is in the <a href="https://rustvello.readthedocs.io/en/latest/changelog.html">changelog</a>.</p>
+{% else %}<p>Rustvello, Pynenc, Piceli and Cistell are open source under the MIT license.</p>
+{% endif %}<ul>
+<li>{{ site.author }}, {{ site.time | date: '%Y' }}</li>
+<li><a href="{{ '/about/' | relative_url }}">About</a></li>
+<li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+<li><a href="https://github.com/{{ site.social-network-links.github }}">GitHub</a></li>
+<li><a href="https://x.com/{{ site.social-network-links.twitter }}">X</a></li>
+<li><a href="https://linkedin.com/in/{{ site.social-network-links.linkedin }}">LinkedIn</a></li>
+{% if site.edit_page_button and site.github.repository_url %}<li><a href="{{ site.github.repository_url }}/edit/{{ site.github.source.branch }}/{{ page.path }}">Edit this page</a></li>
+{% endif %}<li>Built on <a href="https://beautifuljekyll.com">Beautiful Jekyll</a></li>
+</ul>
+</div></footer>

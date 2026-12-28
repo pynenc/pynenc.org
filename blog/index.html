@@ -3,20 +3,11 @@ layout: page
 title: Publications
 subtitle: Engineering articles, reliability deep-dives, and release notes from the pynenc.org projects
 ---
-
 {% assign publication_posts = site.posts | where_exp: "post", "post.categories contains 'publications'" %}
-
-<div class="publication-list" markdown="1">
+<ul class="posts">
 {% for post in publication_posts %}
-	<article class="publication-card">
-		<h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-		<p class="publication-meta">{{ post.date | date: site.date_format }}</p>
-		<p>{{ post.excerpt | strip_html | truncatewords: 42 }}</p>
-		<p><a href="{{ post.url | relative_url }}">Read article</a></p>
-	</article>
+<li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+<div><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+<p>{{ post.excerpt | strip_html | truncatewords: 42 }}</p></div></li>
 {% endfor %}
-</div>
-
-{% if publication_posts == empty %}
-No publications yet. Check back soon.
-{% endif %}
+</ul>

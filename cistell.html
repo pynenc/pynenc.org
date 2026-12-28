@@ -17,20 +17,18 @@ depths:
   - [fit, Is it for you?]
   - [deeper, Go deeper]
 ---
-<div class="wrap hero hero-two">
-<div>
+<div class="wrap hero">
+<p class="mark"><img src="/assets/img/family/cistell.svg" width="60" height="60" alt="">Cistell</p>
 <h1>Settings that say where they came from</h1>
-<p class="lead-text">It works on your laptop and talks to the wrong database in production. Cistell reads your settings from defaults, files and environment variables, and tells you for each one which of them won<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
-<p class="install"><code>pip install cistell</code> <code>cargo add cistell-core</code></p>
-<p class="links"><a class="main" href="#start">Start here</a><a href="https://docs.pynenc.org/projects/cistell/en/latest/">Documentation</a><a href="https://github.com/pynenc/cistell">GitHub</a></p>
-</div>
-<div class="logo-tile p-cistell"><img src="/assets/img/family/cistell.webp" width="520" height="520" alt="Cistell logo: a wicker basket full of mushrooms"></div>
+<p class="lead-text">It works on your laptop and talks to the wrong database in production. Cistell reads your settings from defaults, files and environment variables, and tells you for each one which of them won.</p>
+<div class="cta"><a class="button" href="#start">Start here</a>{% include install.html cmd="pip install cistell" or2="cargo add cistell-core" %}</div>
+<p class="links"><a href="https://docs.pynenc.org/projects/cistell/en/latest/">Documentation</a><a href="https://github.com/pynenc/cistell">GitHub</a></p>
 </div>
 
 <section class="band soft" id="start"><div class="wrap two">
 <div class="say">
 <h2>Start with a class</h2>
-<p>List your settings with their defaults. That is the whole setup. Everything else, from an environment variable to a file on the server, can change them later without touching the code<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>List your settings with their defaults. That is the whole setup. Everything else, from an environment variable to a file on the server, can change them later without touching the code.</p>
 <p>Environment variables are text, but the port arrives as a number, because its default is one. A value that does not fit is an error at the start of the program and not in the middle of the night.</p>
 <p>Then ask <code>explain()</code>. Print it when your app starts, and the next "which config is this?" is answered in the log.</p>
 </div>
@@ -38,13 +36,13 @@ depths:
 </div></section>
 
 <section class="band" id="sources"><div class="wrap">
-<h2>Which source wins? <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<h2>Which source wins?</h2>
 <p>The order never changes: what is closer to the running program wins over what is further away. Switch the sources on and off and read the answer.</p>
 {% include demos/sources.html %}
 </div></section>
 
 <section class="band soft" id="files"><div class="wrap">
-<h2>One name per source <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<h2>One name per source</h2>
 <p>The names follow from the class, so there is nothing to register. For a class <code>ConfigShop</code> with a field <code>port</code>:</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Where you write it</th><th>What you write</th><th>Who it is for</th></tr></thead>
@@ -71,7 +69,7 @@ shop:
 <section class="band" id="secrets"><div class="wrap two">
 <div class="say">
 <h2>Secrets stay secret</h2>
-<p>The easiest way to leak a password is to print the settings. Mark a field as secret, and it stays out of <code>print</code>, out of <code>explain()</code> and out of the dictionary you send to your logs<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>The easiest way to leak a password is to print the settings. Mark a field as secret, and it stays out of <code>print</code>, out of <code>explain()</code> and out of the dictionary you send to your logs.</p>
 <p>Your code still reads the real value with <code>settings.api_key</code>, and <code>explain()</code> still says where it came from. That is usually the question.</p>
 </div>
 <pre class="term solo" tabindex="0"><span class="ps">&gt;&gt;&gt;</span> settings
@@ -88,14 +86,14 @@ port = 8080 [from: default]</pre>
 {% include example.html file="cistell/combine" cmd="CONFIG__CONFIGREDIS__REDIS_HOST=redis-1 python combine.py" %}
 <div class="say">
 <h2>Bigger projects, smaller classes</h2>
-<p>Settings grow with the project. Keep one small class per part and combine them where they meet. Each field remembers the class it belongs to, so its names in files and variables stay the same<img class="shroom-dot" src="/assets/img/shared/pynenc_logo.png" alt=""></p>
+<p>Settings grow with the project. Keep one small class per part and combine them where they meet. Each field remembers the class it belongs to, so its names in files and variables stay the same.</p>
 <p>Pynenc does this at full size: about 80 settings in small classes, and every plugin adds its own without knowing the others.</p>
 <p class="more"><a href="https://github.com/pynenc/pynenc/tree/main/pynenc/conf">How Pynenc uses it</a></p>
 </div>
 </div></section>
 
 <section class="band" id="rust"><div class="wrap">
-<h2>The same in Rust <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<h2>The same in Rust</h2>
 <div class="two">
 <div class="say">
 <p>One derive on a struct, and the compiler checks the rest: a field without a default, a wrong attribute or a missing prefix does not build.</p>
@@ -110,7 +108,7 @@ port = 8080 [from: default]</pre>
 </div></section>
 
 <section class="band soft" id="inside"><div class="wrap">
-<h2>Under the hood <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<h2>Under the hood</h2>
 <div class="ideas">
 <div><h3>Rust in both</h3><p>The search through the sources is compiled Rust, also in the Python package. Ready-made wheels cover Linux, macOS and Windows.</p></div>
 <div><h3>No dependencies in Python</h3><p>Reading TOML, YAML and JSON is part of the package. Installing Cistell installs Cistell.</p></div>
@@ -120,7 +118,7 @@ port = 8080 [from: default]</pre>
 </div></section>
 
 <section class="band" id="fit"><div class="wrap">
-<h2>Is it for you? <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<h2>Is it for you?</h2>
 <div class="two even">
 <div><h3>Yes, if</h3><ul class="facts">
 <li>your settings come from more than one place</li>
@@ -136,8 +134,8 @@ port = 8080 [from: default]</pre>
 </div>
 </div></section>
 
-<section class="band soil" id="deeper"><div class="wrap">
-<h2>Go deeper <img class="shroom-sm" src="/assets/img/shared/pynenc_logo.png" alt=""></h2>
+<section class="band soft" id="deeper"><div class="wrap">
+<h2>Go deeper</h2>
 <div class="deeper">
 <div><h3>Run something</h3><ul>
 <li><a href="https://github.com/pynenc/pynenc.org/tree/main/_includes/examples/cistell">Every example on this page</a></li>

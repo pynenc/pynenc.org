@@ -67,9 +67,12 @@ def plain(name: str, folder: Path) -> str:
 
 
 def with_runner(name: str, folder: Path) -> str:
-    """Pynenc: a runner in one process, the caller in another, as in production."""
+    """A worker in one process, the caller in another, as in production."""
     package, _, module = name.partition("/")
-    runner = run(["pynenc", "--app", f"{module}.app", "runner", "start"], package, folder, FAST)
+    worker = ["pynenc", "--app", f"{module}.app", "runner", "start"]
+    if package == "rustvello":
+        worker = ["python", "-m", "rustvello.worker", f"{module}:app", "--workers", "8"]
+    runner = run(worker, package, folder, FAST)
     try:
         time.sleep(3)
         caller = run(["python", "call.py"], package, folder, FAST)

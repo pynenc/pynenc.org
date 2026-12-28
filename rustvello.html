@@ -91,18 +91,19 @@ young: true
 <section class="band" id="promise"><div class="wrap split">
 <div>
 <h2>The database you already run</h2>
-<p>There is no server to add. For each database, the docs say what is guaranteed when a process dies, and name the test behind each promise. Those tests stop the process at every step, and a release does not go out unless they pass.</p>
+<p>There is no server to add. On every one of these, a run that was accepted is started and finished, whichever worker or client dies. It holds for as long as the database keeps what it stored.</p>
+<p>“The rest” means triggers, saved steps, sleeps and rate limits. The docs name the test behind each promise. Those tests stop real processes, and a release does not go out unless they pass.</p>
 <p class="more"><a href="https://rustvello.readthedocs.io/en/latest/guarantees.html">What each database guarantees</a></p>
 </div>
 <table class="databases">
-<thead class="hush"><tr><th scope="col">Database</th><th scope="col">Where it fits</th><th scope="col">When a process dies</th></tr></thead>
+<thead><tr><th scope="col">Database</th><th scope="col">No run lost</th><th scope="col">The rest</th></tr></thead>
 <tbody>
-<tr><th scope="row">SQLite</th><td>One file, one machine</td><td class="sure">Guaranteed</td></tr>
-<tr><th scope="row">PostgreSQL</th><td>Many machines</td><td class="sure">Guaranteed</td></tr>
-<tr><th scope="row">MongoDB</th><td>Replica set, one node is enough</td><td class="sure">Guaranteed</td></tr>
-<tr><th scope="row">MongoDB, single server</th><td>From version 3.6</td><td>Best effort</td></tr>
-<tr><th scope="row">Redis</th><td>If you already depend on it</td><td>Best effort</td></tr>
-<tr><th scope="row">RabbitMQ</th><td>The queue, next to MongoDB</td><td>Best effort</td></tr>
+<tr><th scope="row">SQLite<small>One file, one machine</small></th><td class="sure">Guaranteed</td><td class="sure">Guaranteed</td></tr>
+<tr><th scope="row">PostgreSQL<small>Many machines</small></th><td class="sure">Guaranteed</td><td class="sure">Guaranteed</td></tr>
+<tr><th scope="row">MongoDB<small>Replica set, one node is enough</small></th><td class="sure">Guaranteed</td><td class="sure">Guaranteed</td></tr>
+<tr><th scope="row">MongoDB, single server<small>From version 3.6</small></th><td class="sure">Guaranteed</td><td>Best effort</td></tr>
+<tr><th scope="row">Redis<small>If you already depend on it</small></th><td class="sure">Guaranteed</td><td>Partly</td></tr>
+<tr><th scope="row">RabbitMQ<small>The queue, next to MongoDB</small></th><td class="sure">Guaranteed</td><td>Best effort</td></tr>
 </tbody>
 </table>
 </div></section>

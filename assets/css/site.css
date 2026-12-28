@@ -115,7 +115,9 @@ button { font: inherit; cursor: pointer; }
 .lp th, .lp td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .lp td.n, .lp th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .databases tbody tr:first-child > * { border-top: 1px solid var(--line); }
-.databases td:last-child { width: 6.4rem; padding-right: 0; color: var(--warn); }
+.databases td { width: 6.4rem; color: var(--warn); }
+.databases th:last-child, .databases td:last-child { padding-right: 0; }
+.databases th small { display: block; font-size: .85em; font-weight: 400; color: var(--quiet); }
 .databases td.sure { color: var(--ok); }
 .scroll { overflow-x: auto; margin: 1.4rem 0; }
 .posts { list-style: none; padding: 0; }

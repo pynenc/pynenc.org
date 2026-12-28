@@ -55,7 +55,7 @@ young: true
 <dl>
 <div id="rust"><dt>One hot function needs Rust</dt><dd>Python and Rust tasks share a queue and call each other</dd><dd><code>#[rustvello::task]</code></dd></div>
 <div><dt>Tests without a database or a worker</dt><dd>One setting runs tasks in place, and a mock replaces any task</dd><dd><code>app.mock(charge, returns=1)</code></dd></div>
-<div><dt>Why did this run take an hour?</dt><dd>Every state, worker and time of every run, in the dashboard</dd><dd><code>rustvello.monitor</code></dd></div>
+<div><dt>Why did this run take an hour?</dt><dd>Every state, worker and time of every run, in the monitor</dd><dd><code>rustvello.monitor</code></dd></div>
 <div><dt>Your company already has observability</dt><dd>Traces, logs and metrics over OpenTelemetry</dd><dd><code>otlp_endpoint=</code></dd></div>
 </dl>
 </div>
@@ -70,7 +70,17 @@ young: true
 <p>This run was training a model when its worker was killed. It went from Running to RunningRecovery, back to the queue as Rerouted, and to Success on another worker.</p>
 <p class="more"><a href="https://rustvello.readthedocs.io/en/latest/architecture.html#invocation-status-finite-state-machine">All states and the changes between them</a></p>
 </div>
-{% include shot.html src="/assets/img/rustvello/run-history.webp" inline="/assets/img/rustvello/run-history-end.webp" w="868" h="1266" sizes="480,868" show="(min-width: 1160px) 520px, (min-width: 900px) 45vw, calc(100vw - 40px)" alt="Status history of one run in the dashboard, from the first Running to the end: RunningRecovery, Rerouted, Pending, Running, Success, each with its time, process and worker" %}
+{% include shot.html src="/assets/img/rustvello/run-history.webp" w="1196" h="1226" sizes="600" show="(min-width: 1160px) 520px, (min-width: 900px) 45vw, calc(100vw - 40px)" alt="Status history of one run in the monitor: Registered, Pending, Running, Running recovery, Rerouted, Pending, Running, Success, each with its time, how long it stayed, the worker and the reason" %}
+</div></section>
+
+<section class="band" id="monitor"><div class="wrap">
+<h2>It says what is wrong, what waits and why</h2>
+<p>One command starts the monitor. It reads the database you already use, stores nothing of its own and loads nothing from the internet, so it also works in a closed network.</p>
+<div class="captures">
+{% include shot.html src="/assets/img/rustvello/monitor-overview.webp" w="1950" h="1040" sizes="560,1120" show="(min-width: 1160px) 513px, (min-width: 900px) 45vw, calc(100vw - 40px)" alt="First page of the monitor: a worker that died and failed runs by task and error; below, runs that wait for a rate limit or a signal, and when they go on" cap="On the first page: dead workers and failed runs, then what waits, for what and until when." %}
+{% include shot.html src="/assets/img/rustvello/monitor-logs.webp" w="1950" h="1093" sizes="560,1120" show="(min-width: 1160px) 555px, (min-width: 900px) 48vw, calc(100vw - 40px)" alt="Log page of the monitor: pasted log lines, each with links to its worker and its run, and the present status of the run" cap="Paste log lines: every id becomes a link, with the present status of its run." %}
+</div>
+<p class="more after"><a href="https://rustvello.readthedocs.io/en/latest/monitoring/index.html">All pages of the monitor</a></p>
 </div></section>
 
 <section class="band soft" id="long"><div class="wrap">
@@ -83,8 +93,8 @@ young: true
 {% highlight python %}{% include examples/rustvello/nightly.py.txt %}{% endhighlight %}
 </div>
 <div class="captures">
-{% include shot.html src="/assets/img/rustvello/run-tree.webp" w="1454" h="625" sizes="520,1040" show="(min-width: 1160px) 513px, (min-width: 900px) 45vw, calc(100vw - 40px)" alt="Family tree of one workflow run: nightly_training and the prepare_shard and train_fold runs it started" cap="The tree of one run. The marked part ran twice, because its first worker died." %}
-{% include shot.html src="/assets/img/rustvello/run-compare.webp" w="1956" h="554" sizes="560,1120" show="(min-width: 1160px) 555px, (min-width: 900px) 48vw, calc(100vw - 40px)" alt="Two workflow runs side by side, with the number of busy workers over time and per task" cap="Two runs next to each other: which task kept how many workers busy, and when." %}
+{% include shot.html src="/assets/img/rustvello/run-tree.webp" w="1396" h="922" sizes="520,1040" show="(min-width: 1160px) 513px, (min-width: 900px) 45vw, calc(100vw - 40px)" alt="One workflow run and the 13 runs it started, prepare_shard and train_fold, each with its state, its time and its life as a bar on one axis" cap="One run and what it started, on one time axis. The striped parts are the seconds after its first worker died." %}
+{% include shot.html src="/assets/img/rustvello/run-compare.webp" w="2176" h="502" sizes="560,1120" show="(min-width: 1160px) 555px, (min-width: 900px) 48vw, calc(100vw - 40px)" alt="Two workflow runs side by side, with the number of runs at the same time by task and the busy slots" cap="Two runs next to each other: which task kept how many slots busy, and when." %}
 </div>
 </div></section>
 
